@@ -9,39 +9,15 @@ class SudokuSolver(ctk.CTk):
         super().__init__()
         ctk.register_project_fonts(self, Path(__file__).resolve().parent / "assets" / "fonts")
         self.title("Sudoku Solver")
-        self.geometry("1180x880")
+        self.geometry("520x710")
         self.resizable(False, False)
-        self.configure(fg_color="#0a0e14")
+        self.configure(fg_color="#ffffff")
         self._build_ui()
 
     def _build_ui(self):
-        self.headerLogo = ctk.CTkLabel(
+        self.scoreLabel = ctk.CTkLabel(
             self,
-            width=34,
-            height=34,
-            corner_radius=6,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='#0f2338',
-            text='>_',
-            font_wrap=True,
-            justify='center',
-            text_color='#3d9bff',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=14, weight="bold", slant="roman"),
-        )
-        self.headerLogo.place(x=32, y=14)
-
-        self.headerAppName = ctk.CTkLabel(
-            self,
-            width=80,
+            width=250,
             height=30,
             corner_radius=0,
             border_width=0,
@@ -51,1914 +27,1575 @@ class SudokuSolver(ctk.CTk):
             cursor='',
             takefocus=False,
             fg_color='transparent',
-            text='sudoku',
+            text='Score: 0 / 81',
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Segoe UI', size=20, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=17, weight="bold", slant="roman"),
         )
-        self.headerAppName.place(x=78, y=16)
-
-        self.headerAppSubtitle = ctk.CTkLabel(
-            self,
-            width=90,
-            height=26,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='/  solver',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#7d8896',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=15, weight="normal", slant="roman"),
-        )
-        self.headerAppSubtitle.place(x=156, y=18)
-
-        self.headerThemeToggle = ctk.CTkSegmentedButton(
-            self,
-            width=148,
-            height=30,
-            corner_radius=6,
-            border_width=0,
-            values=['Dark', 'Light'],
-            fg_color='#121a24',
-            selected_color='#0f2338',
-            selected_hover_color='#0f2338',
-            unselected_color='#121a24',
-            unselected_hover_color='#1a2431',
-            text_color='#e6edf3',
-            text_color_disabled='#737373',
-            dynamic_resizing=False,
-            font=ctk.CTkFont(family='Consolas', size=12, weight="normal", slant="roman"),
-        )
-        self.headerThemeToggle.place(x=1000, y=16)
-        self.headerThemeToggle.set('Dark')
-
-        self.headerDivider = ctk.CTkFrame(
-            self,
-            width=1180,
-            height=1,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            fg_color='#18202b',
-        )
-        self.headerDivider.place(x=0, y=62)
-
-        self.pageBreadcrumb = ctk.CTkLabel(
-            self,
-            width=160,
-            height=20,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='~/tools/sudoku',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#3d9bff',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=12, weight="normal", slant="roman"),
-        )
-        self.pageBreadcrumb.place(x=72, y=80)
-
-        self.pageTitle = ctk.CTkLabel(
-            self,
-            width=400,
-            height=52,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='Sudoku Solver',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#e6edf3',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Segoe UI', size=34, weight="bold", slant="roman"),
-        )
-        self.pageTitle.place(x=72, y=100)
-
-        self.boardPanel = ctk.CTkFrame(
-            self,
-            width=472,
-            height=686,
-            corner_radius=8,
-            border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
-        )
-        self.boardPanel.place(x=72, y=170)
-
-        self.boardPanelHeading = ctk.CTkLabel(
-            self.boardPanel,
-            width=200,
-            height=20,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='01 / PUZZLE INPUT',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#7d8896',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=11, weight="normal", slant="roman"),
-        )
-        self.boardPanelHeading.place(x=20, y=16)
-
-        self.boardSizeLabel = ctk.CTkLabel(
-            self.boardPanel,
-            width=50,
-            height=20,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='9 × 9',
-            font_wrap=True,
-            anchor='e',
-            justify='center',
-            text_color='#5b6675',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=11, weight="normal", slant="roman"),
-        )
-        self.boardSizeLabel.place(x=402, y=16)
+        self.scoreLabel.place(x=35, y=72)
 
         self.boardGrid = ctk.CTkFrame(
-            self.boardPanel,
-            width=432,
-            height=432,
-            corner_radius=4,
+            self,
+            width=450,
+            height=450,
+            corner_radius=0,
             border_width=0,
             border_color='#565b5e',
-            fg_color='#3f5165',
+            fg_color='#111111',
         )
-        self.boardGrid.place(x=20, y=48)
+        self.boardGrid.place(x=35, y=110)
 
         self.boardRegion00 = ctk.CTkFrame(
             self.boardGrid,
-            width=140,
-            height=140,
+            width=146,
+            height=146,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
-            fg_color='#1e2834',
+            fg_color='#c8c8c8',
         )
         self.boardRegion00.place(x=3, y=3)
 
         self.boardCellR0C0 = ctk.CTkEntry(
             self.boardRegion00,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
         self.boardCellR0C0.place(x=0, y=0)
 
         self.boardCellR0C1 = ctk.CTkEntry(
             self.boardRegion00,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR0C1.place(x=47, y=0)
+        self.boardCellR0C1.place(x=49, y=0)
 
         self.boardCellR0C2 = ctk.CTkEntry(
             self.boardRegion00,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR0C2.place(x=94, y=0)
+        self.boardCellR0C2.place(x=98, y=0)
 
         self.boardCellR1C0 = ctk.CTkEntry(
             self.boardRegion00,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR1C0.place(x=0, y=47)
+        self.boardCellR1C0.place(x=0, y=49)
 
         self.boardCellR1C1 = ctk.CTkEntry(
             self.boardRegion00,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR1C1.place(x=47, y=47)
+        self.boardCellR1C1.place(x=49, y=49)
 
         self.boardCellR1C2 = ctk.CTkEntry(
             self.boardRegion00,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR1C2.place(x=94, y=47)
+        self.boardCellR1C2.place(x=98, y=49)
 
         self.boardCellR2C0 = ctk.CTkEntry(
             self.boardRegion00,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR2C0.place(x=0, y=94)
+        self.boardCellR2C0.place(x=0, y=98)
 
         self.boardCellR2C1 = ctk.CTkEntry(
             self.boardRegion00,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR2C1.place(x=47, y=94)
+        self.boardCellR2C1.place(x=49, y=98)
 
         self.boardCellR2C2 = ctk.CTkEntry(
             self.boardRegion00,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR2C2.place(x=94, y=94)
+        self.boardCellR2C2.place(x=98, y=98)
 
         self.boardRegion01 = ctk.CTkFrame(
             self.boardGrid,
-            width=140,
-            height=140,
+            width=146,
+            height=146,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
-            fg_color='#1e2834',
+            fg_color='#c8c8c8',
         )
-        self.boardRegion01.place(x=146, y=3)
+        self.boardRegion01.place(x=152, y=3)
 
         self.boardCellR0C3 = ctk.CTkEntry(
             self.boardRegion01,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
         self.boardCellR0C3.place(x=0, y=0)
 
         self.boardCellR0C4 = ctk.CTkEntry(
             self.boardRegion01,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR0C4.place(x=47, y=0)
+        self.boardCellR0C4.place(x=49, y=0)
 
         self.boardCellR0C5 = ctk.CTkEntry(
             self.boardRegion01,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR0C5.place(x=94, y=0)
+        self.boardCellR0C5.place(x=98, y=0)
 
         self.boardCellR1C3 = ctk.CTkEntry(
             self.boardRegion01,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR1C3.place(x=0, y=47)
+        self.boardCellR1C3.place(x=0, y=49)
 
         self.boardCellR1C4 = ctk.CTkEntry(
             self.boardRegion01,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR1C4.place(x=47, y=47)
+        self.boardCellR1C4.place(x=49, y=49)
 
         self.boardCellR1C5 = ctk.CTkEntry(
             self.boardRegion01,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR1C5.place(x=94, y=47)
+        self.boardCellR1C5.place(x=98, y=49)
 
         self.boardCellR2C3 = ctk.CTkEntry(
             self.boardRegion01,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR2C3.place(x=0, y=94)
+        self.boardCellR2C3.place(x=0, y=98)
 
         self.boardCellR2C4 = ctk.CTkEntry(
             self.boardRegion01,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR2C4.place(x=47, y=94)
+        self.boardCellR2C4.place(x=49, y=98)
 
         self.boardCellR2C5 = ctk.CTkEntry(
             self.boardRegion01,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR2C5.place(x=94, y=94)
+        self.boardCellR2C5.place(x=98, y=98)
 
         self.boardRegion02 = ctk.CTkFrame(
             self.boardGrid,
-            width=140,
-            height=140,
+            width=146,
+            height=146,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
-            fg_color='#1e2834',
+            fg_color='#c8c8c8',
         )
-        self.boardRegion02.place(x=289, y=3)
+        self.boardRegion02.place(x=301, y=3)
 
         self.boardCellR0C6 = ctk.CTkEntry(
             self.boardRegion02,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
         self.boardCellR0C6.place(x=0, y=0)
 
         self.boardCellR0C7 = ctk.CTkEntry(
             self.boardRegion02,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR0C7.place(x=47, y=0)
+        self.boardCellR0C7.place(x=49, y=0)
 
         self.boardCellR0C8 = ctk.CTkEntry(
             self.boardRegion02,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR0C8.place(x=94, y=0)
+        self.boardCellR0C8.place(x=98, y=0)
 
         self.boardCellR1C6 = ctk.CTkEntry(
             self.boardRegion02,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR1C6.place(x=0, y=47)
+        self.boardCellR1C6.place(x=0, y=49)
 
         self.boardCellR1C7 = ctk.CTkEntry(
             self.boardRegion02,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR1C7.place(x=47, y=47)
+        self.boardCellR1C7.place(x=49, y=49)
 
         self.boardCellR1C8 = ctk.CTkEntry(
             self.boardRegion02,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR1C8.place(x=94, y=47)
+        self.boardCellR1C8.place(x=98, y=49)
 
         self.boardCellR2C6 = ctk.CTkEntry(
             self.boardRegion02,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR2C6.place(x=0, y=94)
+        self.boardCellR2C6.place(x=0, y=98)
 
         self.boardCellR2C7 = ctk.CTkEntry(
             self.boardRegion02,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR2C7.place(x=47, y=94)
+        self.boardCellR2C7.place(x=49, y=98)
 
         self.boardCellR2C8 = ctk.CTkEntry(
             self.boardRegion02,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR2C8.place(x=94, y=94)
+        self.boardCellR2C8.place(x=98, y=98)
 
         self.boardRegion10 = ctk.CTkFrame(
             self.boardGrid,
-            width=140,
-            height=140,
+            width=146,
+            height=146,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
-            fg_color='#1e2834',
+            fg_color='#c8c8c8',
         )
-        self.boardRegion10.place(x=3, y=146)
+        self.boardRegion10.place(x=3, y=152)
 
         self.boardCellR3C0 = ctk.CTkEntry(
             self.boardRegion10,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
         self.boardCellR3C0.place(x=0, y=0)
 
         self.boardCellR3C1 = ctk.CTkEntry(
             self.boardRegion10,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR3C1.place(x=47, y=0)
+        self.boardCellR3C1.place(x=49, y=0)
 
         self.boardCellR3C2 = ctk.CTkEntry(
             self.boardRegion10,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR3C2.place(x=94, y=0)
+        self.boardCellR3C2.place(x=98, y=0)
 
         self.boardCellR4C0 = ctk.CTkEntry(
             self.boardRegion10,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR4C0.place(x=0, y=47)
+        self.boardCellR4C0.place(x=0, y=49)
 
         self.boardCellR4C1 = ctk.CTkEntry(
             self.boardRegion10,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR4C1.place(x=47, y=47)
+        self.boardCellR4C1.place(x=49, y=49)
 
         self.boardCellR4C2 = ctk.CTkEntry(
             self.boardRegion10,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR4C2.place(x=94, y=47)
+        self.boardCellR4C2.place(x=98, y=49)
 
         self.boardCellR5C0 = ctk.CTkEntry(
             self.boardRegion10,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR5C0.place(x=0, y=94)
+        self.boardCellR5C0.place(x=0, y=98)
 
         self.boardCellR5C1 = ctk.CTkEntry(
             self.boardRegion10,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR5C1.place(x=47, y=94)
+        self.boardCellR5C1.place(x=49, y=98)
 
         self.boardCellR5C2 = ctk.CTkEntry(
             self.boardRegion10,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR5C2.place(x=94, y=94)
+        self.boardCellR5C2.place(x=98, y=98)
 
         self.boardRegion11 = ctk.CTkFrame(
             self.boardGrid,
-            width=140,
-            height=140,
+            width=146,
+            height=146,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
-            fg_color='#1e2834',
+            fg_color='#c8c8c8',
         )
-        self.boardRegion11.place(x=146, y=146)
+        self.boardRegion11.place(x=152, y=152)
 
         self.boardCellR3C3 = ctk.CTkEntry(
             self.boardRegion11,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
         self.boardCellR3C3.place(x=0, y=0)
 
         self.boardCellR3C4 = ctk.CTkEntry(
             self.boardRegion11,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR3C4.place(x=47, y=0)
+        self.boardCellR3C4.place(x=49, y=0)
 
         self.boardCellR3C5 = ctk.CTkEntry(
             self.boardRegion11,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR3C5.place(x=94, y=0)
+        self.boardCellR3C5.place(x=98, y=0)
 
         self.boardCellR4C3 = ctk.CTkEntry(
             self.boardRegion11,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR4C3.place(x=0, y=47)
+        self.boardCellR4C3.place(x=0, y=49)
 
         self.boardCellR4C4 = ctk.CTkEntry(
             self.boardRegion11,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR4C4.place(x=47, y=47)
+        self.boardCellR4C4.place(x=49, y=49)
 
         self.boardCellR4C5 = ctk.CTkEntry(
             self.boardRegion11,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR4C5.place(x=94, y=47)
+        self.boardCellR4C5.place(x=98, y=49)
 
         self.boardCellR5C3 = ctk.CTkEntry(
             self.boardRegion11,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR5C3.place(x=0, y=94)
+        self.boardCellR5C3.place(x=0, y=98)
 
         self.boardCellR5C4 = ctk.CTkEntry(
             self.boardRegion11,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR5C4.place(x=47, y=94)
+        self.boardCellR5C4.place(x=49, y=98)
 
         self.boardCellR5C5 = ctk.CTkEntry(
             self.boardRegion11,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR5C5.place(x=94, y=94)
+        self.boardCellR5C5.place(x=98, y=98)
 
         self.boardRegion12 = ctk.CTkFrame(
             self.boardGrid,
-            width=140,
-            height=140,
+            width=146,
+            height=146,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
-            fg_color='#1e2834',
+            fg_color='#c8c8c8',
         )
-        self.boardRegion12.place(x=289, y=146)
+        self.boardRegion12.place(x=301, y=152)
 
         self.boardCellR3C6 = ctk.CTkEntry(
             self.boardRegion12,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
         self.boardCellR3C6.place(x=0, y=0)
 
         self.boardCellR3C7 = ctk.CTkEntry(
             self.boardRegion12,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR3C7.place(x=47, y=0)
+        self.boardCellR3C7.place(x=49, y=0)
 
         self.boardCellR3C8 = ctk.CTkEntry(
             self.boardRegion12,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR3C8.place(x=94, y=0)
+        self.boardCellR3C8.place(x=98, y=0)
 
         self.boardCellR4C6 = ctk.CTkEntry(
             self.boardRegion12,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR4C6.place(x=0, y=47)
+        self.boardCellR4C6.place(x=0, y=49)
 
         self.boardCellR4C7 = ctk.CTkEntry(
             self.boardRegion12,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR4C7.place(x=47, y=47)
+        self.boardCellR4C7.place(x=49, y=49)
 
         self.boardCellR4C8 = ctk.CTkEntry(
             self.boardRegion12,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR4C8.place(x=94, y=47)
+        self.boardCellR4C8.place(x=98, y=49)
 
         self.boardCellR5C6 = ctk.CTkEntry(
             self.boardRegion12,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR5C6.place(x=0, y=94)
+        self.boardCellR5C6.place(x=0, y=98)
 
         self.boardCellR5C7 = ctk.CTkEntry(
             self.boardRegion12,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR5C7.place(x=47, y=94)
+        self.boardCellR5C7.place(x=49, y=98)
 
         self.boardCellR5C8 = ctk.CTkEntry(
             self.boardRegion12,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR5C8.place(x=94, y=94)
+        self.boardCellR5C8.place(x=98, y=98)
 
         self.boardRegion20 = ctk.CTkFrame(
             self.boardGrid,
-            width=140,
-            height=140,
+            width=146,
+            height=146,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
-            fg_color='#1e2834',
+            fg_color='#c8c8c8',
         )
-        self.boardRegion20.place(x=3, y=289)
+        self.boardRegion20.place(x=3, y=301)
 
         self.boardCellR6C0 = ctk.CTkEntry(
             self.boardRegion20,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
         self.boardCellR6C0.place(x=0, y=0)
 
         self.boardCellR6C1 = ctk.CTkEntry(
             self.boardRegion20,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR6C1.place(x=47, y=0)
+        self.boardCellR6C1.place(x=49, y=0)
 
         self.boardCellR6C2 = ctk.CTkEntry(
             self.boardRegion20,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR6C2.place(x=94, y=0)
+        self.boardCellR6C2.place(x=98, y=0)
 
         self.boardCellR7C0 = ctk.CTkEntry(
             self.boardRegion20,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR7C0.place(x=0, y=47)
+        self.boardCellR7C0.place(x=0, y=49)
 
         self.boardCellR7C1 = ctk.CTkEntry(
             self.boardRegion20,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR7C1.place(x=47, y=47)
+        self.boardCellR7C1.place(x=49, y=49)
 
         self.boardCellR7C2 = ctk.CTkEntry(
             self.boardRegion20,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR7C2.place(x=94, y=47)
+        self.boardCellR7C2.place(x=98, y=49)
 
         self.boardCellR8C0 = ctk.CTkEntry(
             self.boardRegion20,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR8C0.place(x=0, y=94)
+        self.boardCellR8C0.place(x=0, y=98)
 
         self.boardCellR8C1 = ctk.CTkEntry(
             self.boardRegion20,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR8C1.place(x=47, y=94)
+        self.boardCellR8C1.place(x=49, y=98)
 
         self.boardCellR8C2 = ctk.CTkEntry(
             self.boardRegion20,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR8C2.place(x=94, y=94)
+        self.boardCellR8C2.place(x=98, y=98)
 
         self.boardRegion21 = ctk.CTkFrame(
             self.boardGrid,
-            width=140,
-            height=140,
+            width=146,
+            height=146,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
-            fg_color='#1e2834',
+            fg_color='#c8c8c8',
         )
-        self.boardRegion21.place(x=146, y=289)
+        self.boardRegion21.place(x=152, y=301)
 
         self.boardCellR6C3 = ctk.CTkEntry(
             self.boardRegion21,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
         self.boardCellR6C3.place(x=0, y=0)
 
         self.boardCellR6C4 = ctk.CTkEntry(
             self.boardRegion21,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR6C4.place(x=47, y=0)
+        self.boardCellR6C4.place(x=49, y=0)
 
         self.boardCellR6C5 = ctk.CTkEntry(
             self.boardRegion21,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR6C5.place(x=94, y=0)
+        self.boardCellR6C5.place(x=98, y=0)
 
         self.boardCellR7C3 = ctk.CTkEntry(
             self.boardRegion21,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR7C3.place(x=0, y=47)
+        self.boardCellR7C3.place(x=0, y=49)
 
         self.boardCellR7C4 = ctk.CTkEntry(
             self.boardRegion21,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR7C4.place(x=47, y=47)
+        self.boardCellR7C4.place(x=49, y=49)
 
         self.boardCellR7C5 = ctk.CTkEntry(
             self.boardRegion21,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR7C5.place(x=94, y=47)
+        self.boardCellR7C5.place(x=98, y=49)
 
         self.boardCellR8C3 = ctk.CTkEntry(
             self.boardRegion21,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR8C3.place(x=0, y=94)
+        self.boardCellR8C3.place(x=0, y=98)
 
         self.boardCellR8C4 = ctk.CTkEntry(
             self.boardRegion21,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR8C4.place(x=47, y=94)
+        self.boardCellR8C4.place(x=49, y=98)
 
         self.boardCellR8C5 = ctk.CTkEntry(
             self.boardRegion21,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR8C5.place(x=94, y=94)
+        self.boardCellR8C5.place(x=98, y=98)
 
         self.boardRegion22 = ctk.CTkFrame(
             self.boardGrid,
-            width=140,
-            height=140,
+            width=146,
+            height=146,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
-            fg_color='#1e2834',
+            fg_color='#c8c8c8',
         )
-        self.boardRegion22.place(x=289, y=289)
+        self.boardRegion22.place(x=301, y=301)
 
         self.boardCellR6C6 = ctk.CTkEntry(
             self.boardRegion22,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
         self.boardCellR6C6.place(x=0, y=0)
 
         self.boardCellR6C7 = ctk.CTkEntry(
             self.boardRegion22,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR6C7.place(x=47, y=0)
+        self.boardCellR6C7.place(x=49, y=0)
 
         self.boardCellR6C8 = ctk.CTkEntry(
             self.boardRegion22,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR6C8.place(x=94, y=0)
+        self.boardCellR6C8.place(x=98, y=0)
 
         self.boardCellR7C6 = ctk.CTkEntry(
             self.boardRegion22,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR7C6.place(x=0, y=47)
+        self.boardCellR7C6.place(x=0, y=49)
 
         self.boardCellR7C7 = ctk.CTkEntry(
             self.boardRegion22,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR7C7.place(x=47, y=47)
+        self.boardCellR7C7.place(x=49, y=49)
 
         self.boardCellR7C8 = ctk.CTkEntry(
             self.boardRegion22,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR7C8.place(x=94, y=47)
+        self.boardCellR7C8.place(x=98, y=49)
 
         self.boardCellR8C6 = ctk.CTkEntry(
             self.boardRegion22,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR8C6.place(x=0, y=94)
+        self.boardCellR8C6.place(x=0, y=98)
 
         self.boardCellR8C7 = ctk.CTkEntry(
             self.boardRegion22,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR8C7.place(x=47, y=94)
+        self.boardCellR8C7.place(x=49, y=98)
 
         self.boardCellR8C8 = ctk.CTkEntry(
             self.boardRegion22,
-            width=46,
-            height=46,
+            width=48,
+            height=48,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
             placeholder_text='',
-            fg_color='#0d131b',
-            text_color='#a9b4c2',
+            fg_color='#ffffff',
+            text_color='#111111',
             placeholder_text_color='#9ea0a2',
             justify='center',
-            font=ctk.CTkFont(family='Consolas', size=21, weight="normal", slant="roman"),
+            font=ctk.CTkFont(family='Consolas', size=22, weight="normal", slant="roman"),
         )
-        self.boardCellR8C8.place(x=94, y=94)
-
-        self.legendOriginalClue = ctk.CTkLabel(
-            self.boardPanel,
-            width=120,
-            height=18,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='■ original clue',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#f0f4f8',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=11, weight="normal", slant="roman"),
-        )
-        self.legendOriginalClue.place(x=20, y=492)
-
-        self.legendComputedCell = ctk.CTkLabel(
-            self.boardPanel,
-            width=90,
-            height=18,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='■ computed',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#3d9bff',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=11, weight="normal", slant="roman"),
-        )
-        self.legendComputedCell.place(x=146, y=492)
-
-        self.legendConflictCell = ctk.CTkLabel(
-            self.boardPanel,
-            width=90,
-            height=18,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='■ conflict',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#ff6b6b',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=11, weight="normal", slant="roman"),
-        )
-        self.legendConflictCell.place(x=242, y=492)
-
-        
-
-        self.resetBoardButton = ctk.CTkButton(
-            self.boardPanel,
-            width=110,
-            height=40,
-            corner_radius=4,
-            border_width=1,
-            border_color='#2a3544',
-            text='Reset',
-            text_color='#e6edf3',
-            full_circle=True,
-            fg_color='#121a24',
-            pressed_color='#0e141c',
-            font=ctk.CTkFont(family='Consolas', size=13, weight="normal", slant="roman"),
-        )
-        self.resetBoardButton.place(x=20, y=530)
+        self.boardCellR8C8.place(x=98, y=98)
 
         self.clearBoardButton = ctk.CTkButton(
-            self.boardPanel,
-            width=120,
-            height=40,
-            corner_radius=4,
-            border_width=1,
-            border_color='#2a3544',
-            text='Clear grid',
-            text_color='#e6edf3',
-            full_circle=True,
-            fg_color='#121a24',
-            pressed_color='#0e141c',
-            font=ctk.CTkFont(family='Consolas', size=13, weight="normal", slant="roman"),
-        )
-        self.clearBoardButton.place(x=138, y=530)
-
-        self.solverPanel = ctk.CTkFrame(
             self,
-            width=542,
-            height=686,
-            corner_radius=8,
-            border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
-        )
-        self.solverPanel.place(x=566, y=170)
-
-        self.solverPanelHeading = ctk.CTkLabel(
-            self.solverPanel,
-            width=200,
-            height=20,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='02 / SOLVER',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#7d8896',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=11, weight="normal", slant="roman"),
-        )
-        self.solverPanelHeading.place(x=20, y=16)
-
-        self.statusLabel = ctk.CTkLabel(
-            self.solverPanel,
-            width=500,
-            height=34,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='STATUS: Functional',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#e6edf3',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Segoe UI', size=22, weight="normal", slant="roman"),
-        )
-        self.statusLabel.place(x=20, y=42)
-
-        self.statusDetailLabel = ctk.CTkLabel(
-            self.solverPanel,
-            width=500,
-            height=20,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='Select a puzzle to begin!',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#7d8896',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
-        )
-        self.statusDetailLabel.place(x=20, y=76)
-
-        self.validateBoardButton = ctk.CTkButton(
-            self.solverPanel,
-            width=245,
-            height=40,
-            corner_radius=4,
-            border_width=1,
-            border_color='#2a3544',
-            text='Validate',
-            text_color='#e6edf3',
-            full_circle=True,
-            fg_color='#121a24',
-            pressed_color='#0e141c',
-            font=ctk.CTkFont(family='Consolas', size=13, weight="normal", slant="roman"),
-        )
-        self.validateBoardButton.place(x=20, y=110)
-
-        self.solveBoardButton = ctk.CTkButton(
-            self.solverPanel,
-            width=245,
-            height=40,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Solve  →',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
-        )
-        self.solveBoardButton.place(x=277, y=110)
-
-        self.solverDivider = ctk.CTkFrame(
-            self.solverPanel,
-            width=540,
-            height=1,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            fg_color='#18202b',
-        )
-        self.solverDivider.place(x=1, y=172)
-
-        self.libraryHeading = ctk.CTkLabel(
-            self.solverPanel,
-            width=260,
-            height=20,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='OUTPUT / PUZZLE LIBRARY',
-            font_wrap=True,
-            anchor='w',
-            justify='center',
-            text_color='#7d8896',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=11, weight="normal", slant="roman"),
-        )
-        self.libraryHeading.place(x=20, y=186)
-
-        self.libraryCountLabel = ctk.CTkLabel(
-            self.solverPanel,
-            width=120,
-            height=20,
-            corner_radius=0,
-            border_width=0,
-            border_color='#565b5e',
-            padx=0,
-            pady=0,
-            cursor='',
-            takefocus=False,
-            fg_color='transparent',
-            text='50 puzzles',
-            font_wrap=True,
-            anchor='e',
-            justify='center',
-            text_color='#5b6675',
-            text_color_disabled='#a0a0a0',
-            compound='left',
-            full_circle=True,
-            unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=11, weight="normal", slant="roman"),
-        )
-        self.libraryCountLabel.place(x=402, y=186)
-
-        self.libraryList = ctk.CTkScrollableFrame(
-            self,
-            width=500,
-            height=450,
-            corner_radius=4,
-            border_width=1,
-            border_color='#1c2531',
-            label_fg_color='#3a3a3a',
-            label_text_color='#dce4ee',
-            scrollbar_fg_color='#0a0f16',
-            scrollbar_button_color='#2a3544',
-            scrollbar_button_hover_color='#5b6675',
-            fg_color='#0a0f16',
-        )
-        self.libraryList.place(x=586, y=384)
-        self.libraryList._parent_frame.configure(width=500, height=450)
-        self.libraryList._parent_frame.grid_propagate(False)
-
-        self.libraryCard01 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+            width=142,
+            height=44,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Clear',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
         )
-        self.libraryCard01.pack(side="top", fill="x", pady=5)
-        self.libraryCard01._ctkmaker_min = 20
-        self.libraryCard01._ctkmaker_fixed = True
+        self.clearBoardButton.place(x=35, y=582)
 
-        self.libraryCardTitle01 = ctk.CTkLabel(
-            self.libraryCard01,
-            width=200,
+        self.resetBoardButton = ctk.CTkButton(
+            self,
+            width=142,
+            height=44,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='Reset',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
+        )
+        self.resetBoardButton.place(x=189, y=582)
+
+        self.randomizeBoardButton = ctk.CTkButton(
+            self,
+            width=142,
+            height=44,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='Randomize',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
+        )
+        self.randomizeBoardButton.place(x=343, y=582)
+
+        self.solveBoardButton = ctk.CTkButton(
+            self,
+            width=219,
+            height=48,
+            corner_radius=6,
+            border_width=0,
+            border_color='#efefef',
+            text='Solve',
+            text_color='#ffffff',
+            full_circle=True,
+            fg_color='#111111',
+            pressed_color='#0d0d0d',
+            font=ctk.CTkFont(family='Segoe UI', size=16, weight="bold", slant="roman"),
+        )
+        self.solveBoardButton.place(x=35, y=640)
+
+        self.seeSolutionButton = ctk.CTkButton(
+            self,
+            width=219,
+            height=48,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='See Solution',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=16, weight="normal", slant="roman"),
+        )
+        self.seeSolutionButton.place(x=266, y=640)
+
+        self.puzzleDrawer = ctk.CTkFrame(
+            self,
+            width=300,
+            height=710,
+            corner_radius=0,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#f4f4f4',
+        )
+        self.puzzleDrawer.place(x=0, y=0)
+
+        self.puzzleDrawerHeading = ctk.CTkLabel(
+            self.puzzleDrawer,
+            width=160,
+            height=30,
+            corner_radius=0,
+            border_width=0,
+            border_color='#565b5e',
+            padx=0,
+            pady=0,
+            cursor='',
+            takefocus=False,
+            fg_color='transparent',
+            text='Puzzles',
+            font_wrap=True,
+            anchor='w',
+            justify='center',
+            text_color='#111111',
+            text_color_disabled='#a0a0a0',
+            compound='left',
+            full_circle=True,
+            unified_bind=True,
+            font=ctk.CTkFont(family='Segoe UI', size=17, weight="bold", slant="roman"),
+        )
+        self.puzzleDrawerHeading.place(x=72, y=18)
+
+        self.puzzleDrawerList = ctk.CTkScrollableFrame(
+            self,
+            width=276,
+            height=630,
+            corner_radius=0,
+            border_width=0,
+            border_color='#565b5e',
+            label_fg_color='#3a3a3a',
+            label_text_color='#dce4ee',
+            scrollbar_fg_color='#f4f4f4',
+            scrollbar_button_color='#c8c8c8',
+            scrollbar_button_hover_color='#9a9a9a',
+            fg_color='#f4f4f4',
+        )
+        self.puzzleDrawerList.place(x=12, y=66)
+        self.puzzleDrawerList._parent_frame.configure(width=276, height=630)
+        self.puzzleDrawerList._parent_frame.grid_propagate(False)
+
+        self.puzzleCard01 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard01.pack(side="top", fill="x", pady=4)
+        self.puzzleCard01._ctkmaker_min = 20
+        self.puzzleCard01._ctkmaker_fixed = True
+
+        self.puzzleCardTitle01 = ctk.CTkLabel(
+            self.puzzleCard01,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -1972,58 +1609,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle01.place(x=12, y=10)
+        self.puzzleCardTitle01.place(x=108, y=12)
 
-        self.libraryCardPreview01 = ctk.CTkLabel(
-            self.libraryCard01,
-            width=102,
-            height=102,
+        self.puzzlePreview01 = ctk.CTkLabel(
+            self.puzzleCard01,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_01.png'), dark_image=Image.open('assets/images/puzzle_01.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_01.png'), dark_image=Image.open('assets/images/puzzle_01.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview01.place(x=12, y=36)
+        self.puzzlePreview01.place(x=12, y=14)
 
-        self.libraryCardUploadButton01 = ctk.CTkButton(
-            self.libraryCard01,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton01.place(x=354, y=100)
-
-        self.libraryCard02 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton01 = ctk.CTkButton(
+            self.puzzleCard01,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard02.pack(side="top", fill="x", pady=5)
-        self.libraryCard02._ctkmaker_min = 20
-        self.libraryCard02._ctkmaker_fixed = True
+        self.puzzleButton01.place(x=124, y=70)
 
-        self.libraryCardTitle02 = ctk.CTkLabel(
-            self.libraryCard02,
-            width=200,
+        self.puzzleCard02 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard02.pack(side="top", fill="x", pady=4)
+        self.puzzleCard02._ctkmaker_min = 20
+        self.puzzleCard02._ctkmaker_fixed = True
+
+        self.puzzleCardTitle02 = ctk.CTkLabel(
+            self.puzzleCard02,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2037,58 +1674,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle02.place(x=12, y=10)
+        self.puzzleCardTitle02.place(x=108, y=12)
 
-        self.libraryCardPreview02 = ctk.CTkLabel(
-            self.libraryCard02,
-            width=102,
-            height=102,
+        self.puzzlePreview02 = ctk.CTkLabel(
+            self.puzzleCard02,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_02.png'), dark_image=Image.open('assets/images/puzzle_02.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_02.png'), dark_image=Image.open('assets/images/puzzle_02.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview02.place(x=12, y=36)
+        self.puzzlePreview02.place(x=12, y=14)
 
-        self.libraryCardUploadButton02 = ctk.CTkButton(
-            self.libraryCard02,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton02.place(x=354, y=100)
-
-        self.libraryCard03 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton02 = ctk.CTkButton(
+            self.puzzleCard02,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard03.pack(side="top", fill="x", pady=5)
-        self.libraryCard03._ctkmaker_min = 20
-        self.libraryCard03._ctkmaker_fixed = True
+        self.puzzleButton02.place(x=124, y=70)
 
-        self.libraryCardTitle03 = ctk.CTkLabel(
-            self.libraryCard03,
-            width=200,
+        self.puzzleCard03 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard03.pack(side="top", fill="x", pady=4)
+        self.puzzleCard03._ctkmaker_min = 20
+        self.puzzleCard03._ctkmaker_fixed = True
+
+        self.puzzleCardTitle03 = ctk.CTkLabel(
+            self.puzzleCard03,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2102,58 +1739,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle03.place(x=12, y=10)
+        self.puzzleCardTitle03.place(x=108, y=12)
 
-        self.libraryCardPreview03 = ctk.CTkLabel(
-            self.libraryCard03,
-            width=102,
-            height=102,
+        self.puzzlePreview03 = ctk.CTkLabel(
+            self.puzzleCard03,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_03.png'), dark_image=Image.open('assets/images/puzzle_03.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_03.png'), dark_image=Image.open('assets/images/puzzle_03.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview03.place(x=12, y=36)
+        self.puzzlePreview03.place(x=12, y=14)
 
-        self.libraryCardUploadButton03 = ctk.CTkButton(
-            self.libraryCard03,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton03.place(x=354, y=100)
-
-        self.libraryCard04 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton03 = ctk.CTkButton(
+            self.puzzleCard03,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard04.pack(side="top", fill="x", pady=5)
-        self.libraryCard04._ctkmaker_min = 20
-        self.libraryCard04._ctkmaker_fixed = True
+        self.puzzleButton03.place(x=124, y=70)
 
-        self.libraryCardTitle04 = ctk.CTkLabel(
-            self.libraryCard04,
-            width=200,
+        self.puzzleCard04 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard04.pack(side="top", fill="x", pady=4)
+        self.puzzleCard04._ctkmaker_min = 20
+        self.puzzleCard04._ctkmaker_fixed = True
+
+        self.puzzleCardTitle04 = ctk.CTkLabel(
+            self.puzzleCard04,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2167,58 +1804,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle04.place(x=12, y=10)
+        self.puzzleCardTitle04.place(x=108, y=12)
 
-        self.libraryCardPreview04 = ctk.CTkLabel(
-            self.libraryCard04,
-            width=102,
-            height=102,
+        self.puzzlePreview04 = ctk.CTkLabel(
+            self.puzzleCard04,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_04.png'), dark_image=Image.open('assets/images/puzzle_04.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_04.png'), dark_image=Image.open('assets/images/puzzle_04.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview04.place(x=12, y=36)
+        self.puzzlePreview04.place(x=12, y=14)
 
-        self.libraryCardUploadButton04 = ctk.CTkButton(
-            self.libraryCard04,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton04.place(x=354, y=100)
-
-        self.libraryCard05 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton04 = ctk.CTkButton(
+            self.puzzleCard04,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard05.pack(side="top", fill="x", pady=5)
-        self.libraryCard05._ctkmaker_min = 20
-        self.libraryCard05._ctkmaker_fixed = True
+        self.puzzleButton04.place(x=124, y=70)
 
-        self.libraryCardTitle05 = ctk.CTkLabel(
-            self.libraryCard05,
-            width=200,
+        self.puzzleCard05 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard05.pack(side="top", fill="x", pady=4)
+        self.puzzleCard05._ctkmaker_min = 20
+        self.puzzleCard05._ctkmaker_fixed = True
+
+        self.puzzleCardTitle05 = ctk.CTkLabel(
+            self.puzzleCard05,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2232,58 +1869,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle05.place(x=12, y=10)
+        self.puzzleCardTitle05.place(x=108, y=12)
 
-        self.libraryCardPreview05 = ctk.CTkLabel(
-            self.libraryCard05,
-            width=102,
-            height=102,
+        self.puzzlePreview05 = ctk.CTkLabel(
+            self.puzzleCard05,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_05.png'), dark_image=Image.open('assets/images/puzzle_05.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_05.png'), dark_image=Image.open('assets/images/puzzle_05.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview05.place(x=12, y=36)
+        self.puzzlePreview05.place(x=12, y=14)
 
-        self.libraryCardUploadButton05 = ctk.CTkButton(
-            self.libraryCard05,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton05.place(x=354, y=100)
-
-        self.libraryCard06 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton05 = ctk.CTkButton(
+            self.puzzleCard05,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard06.pack(side="top", fill="x", pady=5)
-        self.libraryCard06._ctkmaker_min = 20
-        self.libraryCard06._ctkmaker_fixed = True
+        self.puzzleButton05.place(x=124, y=70)
 
-        self.libraryCardTitle06 = ctk.CTkLabel(
-            self.libraryCard06,
-            width=200,
+        self.puzzleCard06 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard06.pack(side="top", fill="x", pady=4)
+        self.puzzleCard06._ctkmaker_min = 20
+        self.puzzleCard06._ctkmaker_fixed = True
+
+        self.puzzleCardTitle06 = ctk.CTkLabel(
+            self.puzzleCard06,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2297,58 +1934,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle06.place(x=12, y=10)
+        self.puzzleCardTitle06.place(x=108, y=12)
 
-        self.libraryCardPreview06 = ctk.CTkLabel(
-            self.libraryCard06,
-            width=102,
-            height=102,
+        self.puzzlePreview06 = ctk.CTkLabel(
+            self.puzzleCard06,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_06.png'), dark_image=Image.open('assets/images/puzzle_06.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_06.png'), dark_image=Image.open('assets/images/puzzle_06.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview06.place(x=12, y=36)
+        self.puzzlePreview06.place(x=12, y=14)
 
-        self.libraryCardUploadButton06 = ctk.CTkButton(
-            self.libraryCard06,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton06.place(x=354, y=100)
-
-        self.libraryCard07 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton06 = ctk.CTkButton(
+            self.puzzleCard06,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard07.pack(side="top", fill="x", pady=5)
-        self.libraryCard07._ctkmaker_min = 20
-        self.libraryCard07._ctkmaker_fixed = True
+        self.puzzleButton06.place(x=124, y=70)
 
-        self.libraryCardTitle07 = ctk.CTkLabel(
-            self.libraryCard07,
-            width=200,
+        self.puzzleCard07 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard07.pack(side="top", fill="x", pady=4)
+        self.puzzleCard07._ctkmaker_min = 20
+        self.puzzleCard07._ctkmaker_fixed = True
+
+        self.puzzleCardTitle07 = ctk.CTkLabel(
+            self.puzzleCard07,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2362,58 +1999,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle07.place(x=12, y=10)
+        self.puzzleCardTitle07.place(x=108, y=12)
 
-        self.libraryCardPreview07 = ctk.CTkLabel(
-            self.libraryCard07,
-            width=102,
-            height=102,
+        self.puzzlePreview07 = ctk.CTkLabel(
+            self.puzzleCard07,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_07.png'), dark_image=Image.open('assets/images/puzzle_07.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_07.png'), dark_image=Image.open('assets/images/puzzle_07.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview07.place(x=12, y=36)
+        self.puzzlePreview07.place(x=12, y=14)
 
-        self.libraryCardUploadButton07 = ctk.CTkButton(
-            self.libraryCard07,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton07.place(x=354, y=100)
-
-        self.libraryCard08 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton07 = ctk.CTkButton(
+            self.puzzleCard07,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard08.pack(side="top", fill="x", pady=5)
-        self.libraryCard08._ctkmaker_min = 20
-        self.libraryCard08._ctkmaker_fixed = True
+        self.puzzleButton07.place(x=124, y=70)
 
-        self.libraryCardTitle08 = ctk.CTkLabel(
-            self.libraryCard08,
-            width=200,
+        self.puzzleCard08 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard08.pack(side="top", fill="x", pady=4)
+        self.puzzleCard08._ctkmaker_min = 20
+        self.puzzleCard08._ctkmaker_fixed = True
+
+        self.puzzleCardTitle08 = ctk.CTkLabel(
+            self.puzzleCard08,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2427,58 +2064,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle08.place(x=12, y=10)
+        self.puzzleCardTitle08.place(x=108, y=12)
 
-        self.libraryCardPreview08 = ctk.CTkLabel(
-            self.libraryCard08,
-            width=102,
-            height=102,
+        self.puzzlePreview08 = ctk.CTkLabel(
+            self.puzzleCard08,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_08.png'), dark_image=Image.open('assets/images/puzzle_08.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_08.png'), dark_image=Image.open('assets/images/puzzle_08.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview08.place(x=12, y=36)
+        self.puzzlePreview08.place(x=12, y=14)
 
-        self.libraryCardUploadButton08 = ctk.CTkButton(
-            self.libraryCard08,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton08.place(x=354, y=100)
-
-        self.libraryCard09 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton08 = ctk.CTkButton(
+            self.puzzleCard08,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard09.pack(side="top", fill="x", pady=5)
-        self.libraryCard09._ctkmaker_min = 20
-        self.libraryCard09._ctkmaker_fixed = True
+        self.puzzleButton08.place(x=124, y=70)
 
-        self.libraryCardTitle09 = ctk.CTkLabel(
-            self.libraryCard09,
-            width=200,
+        self.puzzleCard09 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard09.pack(side="top", fill="x", pady=4)
+        self.puzzleCard09._ctkmaker_min = 20
+        self.puzzleCard09._ctkmaker_fixed = True
+
+        self.puzzleCardTitle09 = ctk.CTkLabel(
+            self.puzzleCard09,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2492,58 +2129,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle09.place(x=12, y=10)
+        self.puzzleCardTitle09.place(x=108, y=12)
 
-        self.libraryCardPreview09 = ctk.CTkLabel(
-            self.libraryCard09,
-            width=102,
-            height=102,
+        self.puzzlePreview09 = ctk.CTkLabel(
+            self.puzzleCard09,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_09.png'), dark_image=Image.open('assets/images/puzzle_09.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_09.png'), dark_image=Image.open('assets/images/puzzle_09.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview09.place(x=12, y=36)
+        self.puzzlePreview09.place(x=12, y=14)
 
-        self.libraryCardUploadButton09 = ctk.CTkButton(
-            self.libraryCard09,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton09.place(x=354, y=100)
-
-        self.libraryCard10 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton09 = ctk.CTkButton(
+            self.puzzleCard09,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard10.pack(side="top", fill="x", pady=5)
-        self.libraryCard10._ctkmaker_min = 20
-        self.libraryCard10._ctkmaker_fixed = True
+        self.puzzleButton09.place(x=124, y=70)
 
-        self.libraryCardTitle10 = ctk.CTkLabel(
-            self.libraryCard10,
-            width=200,
+        self.puzzleCard10 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard10.pack(side="top", fill="x", pady=4)
+        self.puzzleCard10._ctkmaker_min = 20
+        self.puzzleCard10._ctkmaker_fixed = True
+
+        self.puzzleCardTitle10 = ctk.CTkLabel(
+            self.puzzleCard10,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2557,58 +2194,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle10.place(x=12, y=10)
+        self.puzzleCardTitle10.place(x=108, y=12)
 
-        self.libraryCardPreview10 = ctk.CTkLabel(
-            self.libraryCard10,
-            width=102,
-            height=102,
+        self.puzzlePreview10 = ctk.CTkLabel(
+            self.puzzleCard10,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_10.png'), dark_image=Image.open('assets/images/puzzle_10.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_10.png'), dark_image=Image.open('assets/images/puzzle_10.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview10.place(x=12, y=36)
+        self.puzzlePreview10.place(x=12, y=14)
 
-        self.libraryCardUploadButton10 = ctk.CTkButton(
-            self.libraryCard10,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton10.place(x=354, y=100)
-
-        self.libraryCard11 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton10 = ctk.CTkButton(
+            self.puzzleCard10,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard11.pack(side="top", fill="x", pady=5)
-        self.libraryCard11._ctkmaker_min = 20
-        self.libraryCard11._ctkmaker_fixed = True
+        self.puzzleButton10.place(x=124, y=70)
 
-        self.libraryCardTitle11 = ctk.CTkLabel(
-            self.libraryCard11,
-            width=200,
+        self.puzzleCard11 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard11.pack(side="top", fill="x", pady=4)
+        self.puzzleCard11._ctkmaker_min = 20
+        self.puzzleCard11._ctkmaker_fixed = True
+
+        self.puzzleCardTitle11 = ctk.CTkLabel(
+            self.puzzleCard11,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2622,58 +2259,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle11.place(x=12, y=10)
+        self.puzzleCardTitle11.place(x=108, y=12)
 
-        self.libraryCardPreview11 = ctk.CTkLabel(
-            self.libraryCard11,
-            width=102,
-            height=102,
+        self.puzzlePreview11 = ctk.CTkLabel(
+            self.puzzleCard11,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_11.png'), dark_image=Image.open('assets/images/puzzle_11.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_11.png'), dark_image=Image.open('assets/images/puzzle_11.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview11.place(x=12, y=36)
+        self.puzzlePreview11.place(x=12, y=14)
 
-        self.libraryCardUploadButton11 = ctk.CTkButton(
-            self.libraryCard11,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton11.place(x=354, y=100)
-
-        self.libraryCard12 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton11 = ctk.CTkButton(
+            self.puzzleCard11,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard12.pack(side="top", fill="x", pady=5)
-        self.libraryCard12._ctkmaker_min = 20
-        self.libraryCard12._ctkmaker_fixed = True
+        self.puzzleButton11.place(x=124, y=70)
 
-        self.libraryCardTitle12 = ctk.CTkLabel(
-            self.libraryCard12,
-            width=200,
+        self.puzzleCard12 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard12.pack(side="top", fill="x", pady=4)
+        self.puzzleCard12._ctkmaker_min = 20
+        self.puzzleCard12._ctkmaker_fixed = True
+
+        self.puzzleCardTitle12 = ctk.CTkLabel(
+            self.puzzleCard12,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2687,58 +2324,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle12.place(x=12, y=10)
+        self.puzzleCardTitle12.place(x=108, y=12)
 
-        self.libraryCardPreview12 = ctk.CTkLabel(
-            self.libraryCard12,
-            width=102,
-            height=102,
+        self.puzzlePreview12 = ctk.CTkLabel(
+            self.puzzleCard12,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_12.png'), dark_image=Image.open('assets/images/puzzle_12.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_12.png'), dark_image=Image.open('assets/images/puzzle_12.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview12.place(x=12, y=36)
+        self.puzzlePreview12.place(x=12, y=14)
 
-        self.libraryCardUploadButton12 = ctk.CTkButton(
-            self.libraryCard12,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton12.place(x=354, y=100)
-
-        self.libraryCard13 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton12 = ctk.CTkButton(
+            self.puzzleCard12,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard13.pack(side="top", fill="x", pady=5)
-        self.libraryCard13._ctkmaker_min = 20
-        self.libraryCard13._ctkmaker_fixed = True
+        self.puzzleButton12.place(x=124, y=70)
 
-        self.libraryCardTitle13 = ctk.CTkLabel(
-            self.libraryCard13,
-            width=200,
+        self.puzzleCard13 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard13.pack(side="top", fill="x", pady=4)
+        self.puzzleCard13._ctkmaker_min = 20
+        self.puzzleCard13._ctkmaker_fixed = True
+
+        self.puzzleCardTitle13 = ctk.CTkLabel(
+            self.puzzleCard13,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2752,58 +2389,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle13.place(x=12, y=10)
+        self.puzzleCardTitle13.place(x=108, y=12)
 
-        self.libraryCardPreview13 = ctk.CTkLabel(
-            self.libraryCard13,
-            width=102,
-            height=102,
+        self.puzzlePreview13 = ctk.CTkLabel(
+            self.puzzleCard13,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_13.png'), dark_image=Image.open('assets/images/puzzle_13.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_13.png'), dark_image=Image.open('assets/images/puzzle_13.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview13.place(x=12, y=36)
+        self.puzzlePreview13.place(x=12, y=14)
 
-        self.libraryCardUploadButton13 = ctk.CTkButton(
-            self.libraryCard13,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton13.place(x=354, y=100)
-
-        self.libraryCard14 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton13 = ctk.CTkButton(
+            self.puzzleCard13,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard14.pack(side="top", fill="x", pady=5)
-        self.libraryCard14._ctkmaker_min = 20
-        self.libraryCard14._ctkmaker_fixed = True
+        self.puzzleButton13.place(x=124, y=70)
 
-        self.libraryCardTitle14 = ctk.CTkLabel(
-            self.libraryCard14,
-            width=200,
+        self.puzzleCard14 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard14.pack(side="top", fill="x", pady=4)
+        self.puzzleCard14._ctkmaker_min = 20
+        self.puzzleCard14._ctkmaker_fixed = True
+
+        self.puzzleCardTitle14 = ctk.CTkLabel(
+            self.puzzleCard14,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2817,58 +2454,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle14.place(x=12, y=10)
+        self.puzzleCardTitle14.place(x=108, y=12)
 
-        self.libraryCardPreview14 = ctk.CTkLabel(
-            self.libraryCard14,
-            width=102,
-            height=102,
+        self.puzzlePreview14 = ctk.CTkLabel(
+            self.puzzleCard14,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_14.png'), dark_image=Image.open('assets/images/puzzle_14.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_14.png'), dark_image=Image.open('assets/images/puzzle_14.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview14.place(x=12, y=36)
+        self.puzzlePreview14.place(x=12, y=14)
 
-        self.libraryCardUploadButton14 = ctk.CTkButton(
-            self.libraryCard14,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton14.place(x=354, y=100)
-
-        self.libraryCard15 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton14 = ctk.CTkButton(
+            self.puzzleCard14,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard15.pack(side="top", fill="x", pady=5)
-        self.libraryCard15._ctkmaker_min = 20
-        self.libraryCard15._ctkmaker_fixed = True
+        self.puzzleButton14.place(x=124, y=70)
 
-        self.libraryCardTitle15 = ctk.CTkLabel(
-            self.libraryCard15,
-            width=200,
+        self.puzzleCard15 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard15.pack(side="top", fill="x", pady=4)
+        self.puzzleCard15._ctkmaker_min = 20
+        self.puzzleCard15._ctkmaker_fixed = True
+
+        self.puzzleCardTitle15 = ctk.CTkLabel(
+            self.puzzleCard15,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2882,58 +2519,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle15.place(x=12, y=10)
+        self.puzzleCardTitle15.place(x=108, y=12)
 
-        self.libraryCardPreview15 = ctk.CTkLabel(
-            self.libraryCard15,
-            width=102,
-            height=102,
+        self.puzzlePreview15 = ctk.CTkLabel(
+            self.puzzleCard15,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_15.png'), dark_image=Image.open('assets/images/puzzle_15.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_15.png'), dark_image=Image.open('assets/images/puzzle_15.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview15.place(x=12, y=36)
+        self.puzzlePreview15.place(x=12, y=14)
 
-        self.libraryCardUploadButton15 = ctk.CTkButton(
-            self.libraryCard15,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton15.place(x=354, y=100)
-
-        self.libraryCard16 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton15 = ctk.CTkButton(
+            self.puzzleCard15,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard16.pack(side="top", fill="x", pady=5)
-        self.libraryCard16._ctkmaker_min = 20
-        self.libraryCard16._ctkmaker_fixed = True
+        self.puzzleButton15.place(x=124, y=70)
 
-        self.libraryCardTitle16 = ctk.CTkLabel(
-            self.libraryCard16,
-            width=200,
+        self.puzzleCard16 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard16.pack(side="top", fill="x", pady=4)
+        self.puzzleCard16._ctkmaker_min = 20
+        self.puzzleCard16._ctkmaker_fixed = True
+
+        self.puzzleCardTitle16 = ctk.CTkLabel(
+            self.puzzleCard16,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -2947,58 +2584,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle16.place(x=12, y=10)
+        self.puzzleCardTitle16.place(x=108, y=12)
 
-        self.libraryCardPreview16 = ctk.CTkLabel(
-            self.libraryCard16,
-            width=102,
-            height=102,
+        self.puzzlePreview16 = ctk.CTkLabel(
+            self.puzzleCard16,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_16.png'), dark_image=Image.open('assets/images/puzzle_16.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_16.png'), dark_image=Image.open('assets/images/puzzle_16.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview16.place(x=12, y=36)
+        self.puzzlePreview16.place(x=12, y=14)
 
-        self.libraryCardUploadButton16 = ctk.CTkButton(
-            self.libraryCard16,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton16.place(x=354, y=100)
-
-        self.libraryCard17 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton16 = ctk.CTkButton(
+            self.puzzleCard16,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard17.pack(side="top", fill="x", pady=5)
-        self.libraryCard17._ctkmaker_min = 20
-        self.libraryCard17._ctkmaker_fixed = True
+        self.puzzleButton16.place(x=124, y=70)
 
-        self.libraryCardTitle17 = ctk.CTkLabel(
-            self.libraryCard17,
-            width=200,
+        self.puzzleCard17 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard17.pack(side="top", fill="x", pady=4)
+        self.puzzleCard17._ctkmaker_min = 20
+        self.puzzleCard17._ctkmaker_fixed = True
+
+        self.puzzleCardTitle17 = ctk.CTkLabel(
+            self.puzzleCard17,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3012,58 +2649,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle17.place(x=12, y=10)
+        self.puzzleCardTitle17.place(x=108, y=12)
 
-        self.libraryCardPreview17 = ctk.CTkLabel(
-            self.libraryCard17,
-            width=102,
-            height=102,
+        self.puzzlePreview17 = ctk.CTkLabel(
+            self.puzzleCard17,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_17.png'), dark_image=Image.open('assets/images/puzzle_17.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_17.png'), dark_image=Image.open('assets/images/puzzle_17.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview17.place(x=12, y=36)
+        self.puzzlePreview17.place(x=12, y=14)
 
-        self.libraryCardUploadButton17 = ctk.CTkButton(
-            self.libraryCard17,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton17.place(x=354, y=100)
-
-        self.libraryCard18 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton17 = ctk.CTkButton(
+            self.puzzleCard17,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard18.pack(side="top", fill="x", pady=5)
-        self.libraryCard18._ctkmaker_min = 20
-        self.libraryCard18._ctkmaker_fixed = True
+        self.puzzleButton17.place(x=124, y=70)
 
-        self.libraryCardTitle18 = ctk.CTkLabel(
-            self.libraryCard18,
-            width=200,
+        self.puzzleCard18 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard18.pack(side="top", fill="x", pady=4)
+        self.puzzleCard18._ctkmaker_min = 20
+        self.puzzleCard18._ctkmaker_fixed = True
+
+        self.puzzleCardTitle18 = ctk.CTkLabel(
+            self.puzzleCard18,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3077,58 +2714,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle18.place(x=12, y=10)
+        self.puzzleCardTitle18.place(x=108, y=12)
 
-        self.libraryCardPreview18 = ctk.CTkLabel(
-            self.libraryCard18,
-            width=102,
-            height=102,
+        self.puzzlePreview18 = ctk.CTkLabel(
+            self.puzzleCard18,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_18.png'), dark_image=Image.open('assets/images/puzzle_18.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_18.png'), dark_image=Image.open('assets/images/puzzle_18.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview18.place(x=12, y=36)
+        self.puzzlePreview18.place(x=12, y=14)
 
-        self.libraryCardUploadButton18 = ctk.CTkButton(
-            self.libraryCard18,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton18.place(x=354, y=100)
-
-        self.libraryCard19 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton18 = ctk.CTkButton(
+            self.puzzleCard18,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard19.pack(side="top", fill="x", pady=5)
-        self.libraryCard19._ctkmaker_min = 20
-        self.libraryCard19._ctkmaker_fixed = True
+        self.puzzleButton18.place(x=124, y=70)
 
-        self.libraryCardTitle19 = ctk.CTkLabel(
-            self.libraryCard19,
-            width=200,
+        self.puzzleCard19 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard19.pack(side="top", fill="x", pady=4)
+        self.puzzleCard19._ctkmaker_min = 20
+        self.puzzleCard19._ctkmaker_fixed = True
+
+        self.puzzleCardTitle19 = ctk.CTkLabel(
+            self.puzzleCard19,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3142,58 +2779,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle19.place(x=12, y=10)
+        self.puzzleCardTitle19.place(x=108, y=12)
 
-        self.libraryCardPreview19 = ctk.CTkLabel(
-            self.libraryCard19,
-            width=102,
-            height=102,
+        self.puzzlePreview19 = ctk.CTkLabel(
+            self.puzzleCard19,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_19.png'), dark_image=Image.open('assets/images/puzzle_19.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_19.png'), dark_image=Image.open('assets/images/puzzle_19.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview19.place(x=12, y=36)
+        self.puzzlePreview19.place(x=12, y=14)
 
-        self.libraryCardUploadButton19 = ctk.CTkButton(
-            self.libraryCard19,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton19.place(x=354, y=100)
-
-        self.libraryCard20 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton19 = ctk.CTkButton(
+            self.puzzleCard19,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard20.pack(side="top", fill="x", pady=5)
-        self.libraryCard20._ctkmaker_min = 20
-        self.libraryCard20._ctkmaker_fixed = True
+        self.puzzleButton19.place(x=124, y=70)
 
-        self.libraryCardTitle20 = ctk.CTkLabel(
-            self.libraryCard20,
-            width=200,
+        self.puzzleCard20 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard20.pack(side="top", fill="x", pady=4)
+        self.puzzleCard20._ctkmaker_min = 20
+        self.puzzleCard20._ctkmaker_fixed = True
+
+        self.puzzleCardTitle20 = ctk.CTkLabel(
+            self.puzzleCard20,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3207,58 +2844,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle20.place(x=12, y=10)
+        self.puzzleCardTitle20.place(x=108, y=12)
 
-        self.libraryCardPreview20 = ctk.CTkLabel(
-            self.libraryCard20,
-            width=102,
-            height=102,
+        self.puzzlePreview20 = ctk.CTkLabel(
+            self.puzzleCard20,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_20.png'), dark_image=Image.open('assets/images/puzzle_20.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_20.png'), dark_image=Image.open('assets/images/puzzle_20.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview20.place(x=12, y=36)
+        self.puzzlePreview20.place(x=12, y=14)
 
-        self.libraryCardUploadButton20 = ctk.CTkButton(
-            self.libraryCard20,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton20.place(x=354, y=100)
-
-        self.libraryCard21 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton20 = ctk.CTkButton(
+            self.puzzleCard20,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard21.pack(side="top", fill="x", pady=5)
-        self.libraryCard21._ctkmaker_min = 20
-        self.libraryCard21._ctkmaker_fixed = True
+        self.puzzleButton20.place(x=124, y=70)
 
-        self.libraryCardTitle21 = ctk.CTkLabel(
-            self.libraryCard21,
-            width=200,
+        self.puzzleCard21 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard21.pack(side="top", fill="x", pady=4)
+        self.puzzleCard21._ctkmaker_min = 20
+        self.puzzleCard21._ctkmaker_fixed = True
+
+        self.puzzleCardTitle21 = ctk.CTkLabel(
+            self.puzzleCard21,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3272,58 +2909,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle21.place(x=12, y=10)
+        self.puzzleCardTitle21.place(x=108, y=12)
 
-        self.libraryCardPreview21 = ctk.CTkLabel(
-            self.libraryCard21,
-            width=102,
-            height=102,
+        self.puzzlePreview21 = ctk.CTkLabel(
+            self.puzzleCard21,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_21.png'), dark_image=Image.open('assets/images/puzzle_21.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_21.png'), dark_image=Image.open('assets/images/puzzle_21.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview21.place(x=12, y=36)
+        self.puzzlePreview21.place(x=12, y=14)
 
-        self.libraryCardUploadButton21 = ctk.CTkButton(
-            self.libraryCard21,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton21.place(x=354, y=100)
-
-        self.libraryCard22 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton21 = ctk.CTkButton(
+            self.puzzleCard21,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard22.pack(side="top", fill="x", pady=5)
-        self.libraryCard22._ctkmaker_min = 20
-        self.libraryCard22._ctkmaker_fixed = True
+        self.puzzleButton21.place(x=124, y=70)
 
-        self.libraryCardTitle22 = ctk.CTkLabel(
-            self.libraryCard22,
-            width=200,
+        self.puzzleCard22 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard22.pack(side="top", fill="x", pady=4)
+        self.puzzleCard22._ctkmaker_min = 20
+        self.puzzleCard22._ctkmaker_fixed = True
+
+        self.puzzleCardTitle22 = ctk.CTkLabel(
+            self.puzzleCard22,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3337,58 +2974,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle22.place(x=12, y=10)
+        self.puzzleCardTitle22.place(x=108, y=12)
 
-        self.libraryCardPreview22 = ctk.CTkLabel(
-            self.libraryCard22,
-            width=102,
-            height=102,
+        self.puzzlePreview22 = ctk.CTkLabel(
+            self.puzzleCard22,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_22.png'), dark_image=Image.open('assets/images/puzzle_22.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_22.png'), dark_image=Image.open('assets/images/puzzle_22.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview22.place(x=12, y=36)
+        self.puzzlePreview22.place(x=12, y=14)
 
-        self.libraryCardUploadButton22 = ctk.CTkButton(
-            self.libraryCard22,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton22.place(x=354, y=100)
-
-        self.libraryCard23 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton22 = ctk.CTkButton(
+            self.puzzleCard22,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard23.pack(side="top", fill="x", pady=5)
-        self.libraryCard23._ctkmaker_min = 20
-        self.libraryCard23._ctkmaker_fixed = True
+        self.puzzleButton22.place(x=124, y=70)
 
-        self.libraryCardTitle23 = ctk.CTkLabel(
-            self.libraryCard23,
-            width=200,
+        self.puzzleCard23 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard23.pack(side="top", fill="x", pady=4)
+        self.puzzleCard23._ctkmaker_min = 20
+        self.puzzleCard23._ctkmaker_fixed = True
+
+        self.puzzleCardTitle23 = ctk.CTkLabel(
+            self.puzzleCard23,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3402,58 +3039,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle23.place(x=12, y=10)
+        self.puzzleCardTitle23.place(x=108, y=12)
 
-        self.libraryCardPreview23 = ctk.CTkLabel(
-            self.libraryCard23,
-            width=102,
-            height=102,
+        self.puzzlePreview23 = ctk.CTkLabel(
+            self.puzzleCard23,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_23.png'), dark_image=Image.open('assets/images/puzzle_23.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_23.png'), dark_image=Image.open('assets/images/puzzle_23.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview23.place(x=12, y=36)
+        self.puzzlePreview23.place(x=12, y=14)
 
-        self.libraryCardUploadButton23 = ctk.CTkButton(
-            self.libraryCard23,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton23.place(x=354, y=100)
-
-        self.libraryCard24 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton23 = ctk.CTkButton(
+            self.puzzleCard23,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard24.pack(side="top", fill="x", pady=5)
-        self.libraryCard24._ctkmaker_min = 20
-        self.libraryCard24._ctkmaker_fixed = True
+        self.puzzleButton23.place(x=124, y=70)
 
-        self.libraryCardTitle24 = ctk.CTkLabel(
-            self.libraryCard24,
-            width=200,
+        self.puzzleCard24 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard24.pack(side="top", fill="x", pady=4)
+        self.puzzleCard24._ctkmaker_min = 20
+        self.puzzleCard24._ctkmaker_fixed = True
+
+        self.puzzleCardTitle24 = ctk.CTkLabel(
+            self.puzzleCard24,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3467,58 +3104,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle24.place(x=12, y=10)
+        self.puzzleCardTitle24.place(x=108, y=12)
 
-        self.libraryCardPreview24 = ctk.CTkLabel(
-            self.libraryCard24,
-            width=102,
-            height=102,
+        self.puzzlePreview24 = ctk.CTkLabel(
+            self.puzzleCard24,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_24.png'), dark_image=Image.open('assets/images/puzzle_24.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_24.png'), dark_image=Image.open('assets/images/puzzle_24.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview24.place(x=12, y=36)
+        self.puzzlePreview24.place(x=12, y=14)
 
-        self.libraryCardUploadButton24 = ctk.CTkButton(
-            self.libraryCard24,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton24.place(x=354, y=100)
-
-        self.libraryCard25 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton24 = ctk.CTkButton(
+            self.puzzleCard24,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard25.pack(side="top", fill="x", pady=5)
-        self.libraryCard25._ctkmaker_min = 20
-        self.libraryCard25._ctkmaker_fixed = True
+        self.puzzleButton24.place(x=124, y=70)
 
-        self.libraryCardTitle25 = ctk.CTkLabel(
-            self.libraryCard25,
-            width=200,
+        self.puzzleCard25 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard25.pack(side="top", fill="x", pady=4)
+        self.puzzleCard25._ctkmaker_min = 20
+        self.puzzleCard25._ctkmaker_fixed = True
+
+        self.puzzleCardTitle25 = ctk.CTkLabel(
+            self.puzzleCard25,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3532,58 +3169,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle25.place(x=12, y=10)
+        self.puzzleCardTitle25.place(x=108, y=12)
 
-        self.libraryCardPreview25 = ctk.CTkLabel(
-            self.libraryCard25,
-            width=102,
-            height=102,
+        self.puzzlePreview25 = ctk.CTkLabel(
+            self.puzzleCard25,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_25.png'), dark_image=Image.open('assets/images/puzzle_25.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_25.png'), dark_image=Image.open('assets/images/puzzle_25.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview25.place(x=12, y=36)
+        self.puzzlePreview25.place(x=12, y=14)
 
-        self.libraryCardUploadButton25 = ctk.CTkButton(
-            self.libraryCard25,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton25.place(x=354, y=100)
-
-        self.libraryCard26 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton25 = ctk.CTkButton(
+            self.puzzleCard25,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard26.pack(side="top", fill="x", pady=5)
-        self.libraryCard26._ctkmaker_min = 20
-        self.libraryCard26._ctkmaker_fixed = True
+        self.puzzleButton25.place(x=124, y=70)
 
-        self.libraryCardTitle26 = ctk.CTkLabel(
-            self.libraryCard26,
-            width=200,
+        self.puzzleCard26 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard26.pack(side="top", fill="x", pady=4)
+        self.puzzleCard26._ctkmaker_min = 20
+        self.puzzleCard26._ctkmaker_fixed = True
+
+        self.puzzleCardTitle26 = ctk.CTkLabel(
+            self.puzzleCard26,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3597,58 +3234,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle26.place(x=12, y=10)
+        self.puzzleCardTitle26.place(x=108, y=12)
 
-        self.libraryCardPreview26 = ctk.CTkLabel(
-            self.libraryCard26,
-            width=102,
-            height=102,
+        self.puzzlePreview26 = ctk.CTkLabel(
+            self.puzzleCard26,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_26.png'), dark_image=Image.open('assets/images/puzzle_26.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_26.png'), dark_image=Image.open('assets/images/puzzle_26.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview26.place(x=12, y=36)
+        self.puzzlePreview26.place(x=12, y=14)
 
-        self.libraryCardUploadButton26 = ctk.CTkButton(
-            self.libraryCard26,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton26.place(x=354, y=100)
-
-        self.libraryCard27 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton26 = ctk.CTkButton(
+            self.puzzleCard26,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard27.pack(side="top", fill="x", pady=5)
-        self.libraryCard27._ctkmaker_min = 20
-        self.libraryCard27._ctkmaker_fixed = True
+        self.puzzleButton26.place(x=124, y=70)
 
-        self.libraryCardTitle27 = ctk.CTkLabel(
-            self.libraryCard27,
-            width=200,
+        self.puzzleCard27 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard27.pack(side="top", fill="x", pady=4)
+        self.puzzleCard27._ctkmaker_min = 20
+        self.puzzleCard27._ctkmaker_fixed = True
+
+        self.puzzleCardTitle27 = ctk.CTkLabel(
+            self.puzzleCard27,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3662,58 +3299,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle27.place(x=12, y=10)
+        self.puzzleCardTitle27.place(x=108, y=12)
 
-        self.libraryCardPreview27 = ctk.CTkLabel(
-            self.libraryCard27,
-            width=102,
-            height=102,
+        self.puzzlePreview27 = ctk.CTkLabel(
+            self.puzzleCard27,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_27.png'), dark_image=Image.open('assets/images/puzzle_27.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_27.png'), dark_image=Image.open('assets/images/puzzle_27.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview27.place(x=12, y=36)
+        self.puzzlePreview27.place(x=12, y=14)
 
-        self.libraryCardUploadButton27 = ctk.CTkButton(
-            self.libraryCard27,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton27.place(x=354, y=100)
-
-        self.libraryCard28 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton27 = ctk.CTkButton(
+            self.puzzleCard27,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard28.pack(side="top", fill="x", pady=5)
-        self.libraryCard28._ctkmaker_min = 20
-        self.libraryCard28._ctkmaker_fixed = True
+        self.puzzleButton27.place(x=124, y=70)
 
-        self.libraryCardTitle28 = ctk.CTkLabel(
-            self.libraryCard28,
-            width=200,
+        self.puzzleCard28 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard28.pack(side="top", fill="x", pady=4)
+        self.puzzleCard28._ctkmaker_min = 20
+        self.puzzleCard28._ctkmaker_fixed = True
+
+        self.puzzleCardTitle28 = ctk.CTkLabel(
+            self.puzzleCard28,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3727,58 +3364,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle28.place(x=12, y=10)
+        self.puzzleCardTitle28.place(x=108, y=12)
 
-        self.libraryCardPreview28 = ctk.CTkLabel(
-            self.libraryCard28,
-            width=102,
-            height=102,
+        self.puzzlePreview28 = ctk.CTkLabel(
+            self.puzzleCard28,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_28.png'), dark_image=Image.open('assets/images/puzzle_28.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_28.png'), dark_image=Image.open('assets/images/puzzle_28.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview28.place(x=12, y=36)
+        self.puzzlePreview28.place(x=12, y=14)
 
-        self.libraryCardUploadButton28 = ctk.CTkButton(
-            self.libraryCard28,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton28.place(x=354, y=100)
-
-        self.libraryCard29 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton28 = ctk.CTkButton(
+            self.puzzleCard28,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard29.pack(side="top", fill="x", pady=5)
-        self.libraryCard29._ctkmaker_min = 20
-        self.libraryCard29._ctkmaker_fixed = True
+        self.puzzleButton28.place(x=124, y=70)
 
-        self.libraryCardTitle29 = ctk.CTkLabel(
-            self.libraryCard29,
-            width=200,
+        self.puzzleCard29 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard29.pack(side="top", fill="x", pady=4)
+        self.puzzleCard29._ctkmaker_min = 20
+        self.puzzleCard29._ctkmaker_fixed = True
+
+        self.puzzleCardTitle29 = ctk.CTkLabel(
+            self.puzzleCard29,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3792,58 +3429,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle29.place(x=12, y=10)
+        self.puzzleCardTitle29.place(x=108, y=12)
 
-        self.libraryCardPreview29 = ctk.CTkLabel(
-            self.libraryCard29,
-            width=102,
-            height=102,
+        self.puzzlePreview29 = ctk.CTkLabel(
+            self.puzzleCard29,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_29.png'), dark_image=Image.open('assets/images/puzzle_29.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_29.png'), dark_image=Image.open('assets/images/puzzle_29.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview29.place(x=12, y=36)
+        self.puzzlePreview29.place(x=12, y=14)
 
-        self.libraryCardUploadButton29 = ctk.CTkButton(
-            self.libraryCard29,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton29.place(x=354, y=100)
-
-        self.libraryCard30 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton29 = ctk.CTkButton(
+            self.puzzleCard29,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard30.pack(side="top", fill="x", pady=5)
-        self.libraryCard30._ctkmaker_min = 20
-        self.libraryCard30._ctkmaker_fixed = True
+        self.puzzleButton29.place(x=124, y=70)
 
-        self.libraryCardTitle30 = ctk.CTkLabel(
-            self.libraryCard30,
-            width=200,
+        self.puzzleCard30 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard30.pack(side="top", fill="x", pady=4)
+        self.puzzleCard30._ctkmaker_min = 20
+        self.puzzleCard30._ctkmaker_fixed = True
+
+        self.puzzleCardTitle30 = ctk.CTkLabel(
+            self.puzzleCard30,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3857,58 +3494,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle30.place(x=12, y=10)
+        self.puzzleCardTitle30.place(x=108, y=12)
 
-        self.libraryCardPreview30 = ctk.CTkLabel(
-            self.libraryCard30,
-            width=102,
-            height=102,
+        self.puzzlePreview30 = ctk.CTkLabel(
+            self.puzzleCard30,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_30.png'), dark_image=Image.open('assets/images/puzzle_30.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_30.png'), dark_image=Image.open('assets/images/puzzle_30.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview30.place(x=12, y=36)
+        self.puzzlePreview30.place(x=12, y=14)
 
-        self.libraryCardUploadButton30 = ctk.CTkButton(
-            self.libraryCard30,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton30.place(x=354, y=100)
-
-        self.libraryCard31 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton30 = ctk.CTkButton(
+            self.puzzleCard30,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard31.pack(side="top", fill="x", pady=5)
-        self.libraryCard31._ctkmaker_min = 20
-        self.libraryCard31._ctkmaker_fixed = True
+        self.puzzleButton30.place(x=124, y=70)
 
-        self.libraryCardTitle31 = ctk.CTkLabel(
-            self.libraryCard31,
-            width=200,
+        self.puzzleCard31 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard31.pack(side="top", fill="x", pady=4)
+        self.puzzleCard31._ctkmaker_min = 20
+        self.puzzleCard31._ctkmaker_fixed = True
+
+        self.puzzleCardTitle31 = ctk.CTkLabel(
+            self.puzzleCard31,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3922,58 +3559,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle31.place(x=12, y=10)
+        self.puzzleCardTitle31.place(x=108, y=12)
 
-        self.libraryCardPreview31 = ctk.CTkLabel(
-            self.libraryCard31,
-            width=102,
-            height=102,
+        self.puzzlePreview31 = ctk.CTkLabel(
+            self.puzzleCard31,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_31.png'), dark_image=Image.open('assets/images/puzzle_31.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_31.png'), dark_image=Image.open('assets/images/puzzle_31.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview31.place(x=12, y=36)
+        self.puzzlePreview31.place(x=12, y=14)
 
-        self.libraryCardUploadButton31 = ctk.CTkButton(
-            self.libraryCard31,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton31.place(x=354, y=100)
-
-        self.libraryCard32 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton31 = ctk.CTkButton(
+            self.puzzleCard31,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard32.pack(side="top", fill="x", pady=5)
-        self.libraryCard32._ctkmaker_min = 20
-        self.libraryCard32._ctkmaker_fixed = True
+        self.puzzleButton31.place(x=124, y=70)
 
-        self.libraryCardTitle32 = ctk.CTkLabel(
-            self.libraryCard32,
-            width=200,
+        self.puzzleCard32 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard32.pack(side="top", fill="x", pady=4)
+        self.puzzleCard32._ctkmaker_min = 20
+        self.puzzleCard32._ctkmaker_fixed = True
+
+        self.puzzleCardTitle32 = ctk.CTkLabel(
+            self.puzzleCard32,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -3987,58 +3624,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle32.place(x=12, y=10)
+        self.puzzleCardTitle32.place(x=108, y=12)
 
-        self.libraryCardPreview32 = ctk.CTkLabel(
-            self.libraryCard32,
-            width=102,
-            height=102,
+        self.puzzlePreview32 = ctk.CTkLabel(
+            self.puzzleCard32,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_32.png'), dark_image=Image.open('assets/images/puzzle_32.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_32.png'), dark_image=Image.open('assets/images/puzzle_32.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview32.place(x=12, y=36)
+        self.puzzlePreview32.place(x=12, y=14)
 
-        self.libraryCardUploadButton32 = ctk.CTkButton(
-            self.libraryCard32,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton32.place(x=354, y=100)
-
-        self.libraryCard33 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton32 = ctk.CTkButton(
+            self.puzzleCard32,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard33.pack(side="top", fill="x", pady=5)
-        self.libraryCard33._ctkmaker_min = 20
-        self.libraryCard33._ctkmaker_fixed = True
+        self.puzzleButton32.place(x=124, y=70)
 
-        self.libraryCardTitle33 = ctk.CTkLabel(
-            self.libraryCard33,
-            width=200,
+        self.puzzleCard33 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard33.pack(side="top", fill="x", pady=4)
+        self.puzzleCard33._ctkmaker_min = 20
+        self.puzzleCard33._ctkmaker_fixed = True
+
+        self.puzzleCardTitle33 = ctk.CTkLabel(
+            self.puzzleCard33,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4052,58 +3689,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle33.place(x=12, y=10)
+        self.puzzleCardTitle33.place(x=108, y=12)
 
-        self.libraryCardPreview33 = ctk.CTkLabel(
-            self.libraryCard33,
-            width=102,
-            height=102,
+        self.puzzlePreview33 = ctk.CTkLabel(
+            self.puzzleCard33,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_33.png'), dark_image=Image.open('assets/images/puzzle_33.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_33.png'), dark_image=Image.open('assets/images/puzzle_33.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview33.place(x=12, y=36)
+        self.puzzlePreview33.place(x=12, y=14)
 
-        self.libraryCardUploadButton33 = ctk.CTkButton(
-            self.libraryCard33,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton33.place(x=354, y=100)
-
-        self.libraryCard34 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton33 = ctk.CTkButton(
+            self.puzzleCard33,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard34.pack(side="top", fill="x", pady=5)
-        self.libraryCard34._ctkmaker_min = 20
-        self.libraryCard34._ctkmaker_fixed = True
+        self.puzzleButton33.place(x=124, y=70)
 
-        self.libraryCardTitle34 = ctk.CTkLabel(
-            self.libraryCard34,
-            width=200,
+        self.puzzleCard34 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard34.pack(side="top", fill="x", pady=4)
+        self.puzzleCard34._ctkmaker_min = 20
+        self.puzzleCard34._ctkmaker_fixed = True
+
+        self.puzzleCardTitle34 = ctk.CTkLabel(
+            self.puzzleCard34,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4117,58 +3754,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle34.place(x=12, y=10)
+        self.puzzleCardTitle34.place(x=108, y=12)
 
-        self.libraryCardPreview34 = ctk.CTkLabel(
-            self.libraryCard34,
-            width=102,
-            height=102,
+        self.puzzlePreview34 = ctk.CTkLabel(
+            self.puzzleCard34,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_34.png'), dark_image=Image.open('assets/images/puzzle_34.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_34.png'), dark_image=Image.open('assets/images/puzzle_34.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview34.place(x=12, y=36)
+        self.puzzlePreview34.place(x=12, y=14)
 
-        self.libraryCardUploadButton34 = ctk.CTkButton(
-            self.libraryCard34,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton34.place(x=354, y=100)
-
-        self.libraryCard35 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton34 = ctk.CTkButton(
+            self.puzzleCard34,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard35.pack(side="top", fill="x", pady=5)
-        self.libraryCard35._ctkmaker_min = 20
-        self.libraryCard35._ctkmaker_fixed = True
+        self.puzzleButton34.place(x=124, y=70)
 
-        self.libraryCardTitle35 = ctk.CTkLabel(
-            self.libraryCard35,
-            width=200,
+        self.puzzleCard35 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard35.pack(side="top", fill="x", pady=4)
+        self.puzzleCard35._ctkmaker_min = 20
+        self.puzzleCard35._ctkmaker_fixed = True
+
+        self.puzzleCardTitle35 = ctk.CTkLabel(
+            self.puzzleCard35,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4182,58 +3819,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle35.place(x=12, y=10)
+        self.puzzleCardTitle35.place(x=108, y=12)
 
-        self.libraryCardPreview35 = ctk.CTkLabel(
-            self.libraryCard35,
-            width=102,
-            height=102,
+        self.puzzlePreview35 = ctk.CTkLabel(
+            self.puzzleCard35,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_35.png'), dark_image=Image.open('assets/images/puzzle_35.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_35.png'), dark_image=Image.open('assets/images/puzzle_35.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview35.place(x=12, y=36)
+        self.puzzlePreview35.place(x=12, y=14)
 
-        self.libraryCardUploadButton35 = ctk.CTkButton(
-            self.libraryCard35,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton35.place(x=354, y=100)
-
-        self.libraryCard36 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton35 = ctk.CTkButton(
+            self.puzzleCard35,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard36.pack(side="top", fill="x", pady=5)
-        self.libraryCard36._ctkmaker_min = 20
-        self.libraryCard36._ctkmaker_fixed = True
+        self.puzzleButton35.place(x=124, y=70)
 
-        self.libraryCardTitle36 = ctk.CTkLabel(
-            self.libraryCard36,
-            width=200,
+        self.puzzleCard36 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard36.pack(side="top", fill="x", pady=4)
+        self.puzzleCard36._ctkmaker_min = 20
+        self.puzzleCard36._ctkmaker_fixed = True
+
+        self.puzzleCardTitle36 = ctk.CTkLabel(
+            self.puzzleCard36,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4247,58 +3884,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle36.place(x=12, y=10)
+        self.puzzleCardTitle36.place(x=108, y=12)
 
-        self.libraryCardPreview36 = ctk.CTkLabel(
-            self.libraryCard36,
-            width=102,
-            height=102,
+        self.puzzlePreview36 = ctk.CTkLabel(
+            self.puzzleCard36,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_36.png'), dark_image=Image.open('assets/images/puzzle_36.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_36.png'), dark_image=Image.open('assets/images/puzzle_36.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview36.place(x=12, y=36)
+        self.puzzlePreview36.place(x=12, y=14)
 
-        self.libraryCardUploadButton36 = ctk.CTkButton(
-            self.libraryCard36,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton36.place(x=354, y=100)
-
-        self.libraryCard37 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton36 = ctk.CTkButton(
+            self.puzzleCard36,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard37.pack(side="top", fill="x", pady=5)
-        self.libraryCard37._ctkmaker_min = 20
-        self.libraryCard37._ctkmaker_fixed = True
+        self.puzzleButton36.place(x=124, y=70)
 
-        self.libraryCardTitle37 = ctk.CTkLabel(
-            self.libraryCard37,
-            width=200,
+        self.puzzleCard37 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard37.pack(side="top", fill="x", pady=4)
+        self.puzzleCard37._ctkmaker_min = 20
+        self.puzzleCard37._ctkmaker_fixed = True
+
+        self.puzzleCardTitle37 = ctk.CTkLabel(
+            self.puzzleCard37,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4312,58 +3949,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle37.place(x=12, y=10)
+        self.puzzleCardTitle37.place(x=108, y=12)
 
-        self.libraryCardPreview37 = ctk.CTkLabel(
-            self.libraryCard37,
-            width=102,
-            height=102,
+        self.puzzlePreview37 = ctk.CTkLabel(
+            self.puzzleCard37,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_37.png'), dark_image=Image.open('assets/images/puzzle_37.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_37.png'), dark_image=Image.open('assets/images/puzzle_37.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview37.place(x=12, y=36)
+        self.puzzlePreview37.place(x=12, y=14)
 
-        self.libraryCardUploadButton37 = ctk.CTkButton(
-            self.libraryCard37,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton37.place(x=354, y=100)
-
-        self.libraryCard38 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton37 = ctk.CTkButton(
+            self.puzzleCard37,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard38.pack(side="top", fill="x", pady=5)
-        self.libraryCard38._ctkmaker_min = 20
-        self.libraryCard38._ctkmaker_fixed = True
+        self.puzzleButton37.place(x=124, y=70)
 
-        self.libraryCardTitle38 = ctk.CTkLabel(
-            self.libraryCard38,
-            width=200,
+        self.puzzleCard38 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard38.pack(side="top", fill="x", pady=4)
+        self.puzzleCard38._ctkmaker_min = 20
+        self.puzzleCard38._ctkmaker_fixed = True
+
+        self.puzzleCardTitle38 = ctk.CTkLabel(
+            self.puzzleCard38,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4377,58 +4014,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle38.place(x=12, y=10)
+        self.puzzleCardTitle38.place(x=108, y=12)
 
-        self.libraryCardPreview38 = ctk.CTkLabel(
-            self.libraryCard38,
-            width=102,
-            height=102,
+        self.puzzlePreview38 = ctk.CTkLabel(
+            self.puzzleCard38,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_38.png'), dark_image=Image.open('assets/images/puzzle_38.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_38.png'), dark_image=Image.open('assets/images/puzzle_38.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview38.place(x=12, y=36)
+        self.puzzlePreview38.place(x=12, y=14)
 
-        self.libraryCardUploadButton38 = ctk.CTkButton(
-            self.libraryCard38,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton38.place(x=354, y=100)
-
-        self.libraryCard39 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton38 = ctk.CTkButton(
+            self.puzzleCard38,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard39.pack(side="top", fill="x", pady=5)
-        self.libraryCard39._ctkmaker_min = 20
-        self.libraryCard39._ctkmaker_fixed = True
+        self.puzzleButton38.place(x=124, y=70)
 
-        self.libraryCardTitle39 = ctk.CTkLabel(
-            self.libraryCard39,
-            width=200,
+        self.puzzleCard39 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard39.pack(side="top", fill="x", pady=4)
+        self.puzzleCard39._ctkmaker_min = 20
+        self.puzzleCard39._ctkmaker_fixed = True
+
+        self.puzzleCardTitle39 = ctk.CTkLabel(
+            self.puzzleCard39,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4442,58 +4079,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle39.place(x=12, y=10)
+        self.puzzleCardTitle39.place(x=108, y=12)
 
-        self.libraryCardPreview39 = ctk.CTkLabel(
-            self.libraryCard39,
-            width=102,
-            height=102,
+        self.puzzlePreview39 = ctk.CTkLabel(
+            self.puzzleCard39,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_39.png'), dark_image=Image.open('assets/images/puzzle_39.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_39.png'), dark_image=Image.open('assets/images/puzzle_39.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview39.place(x=12, y=36)
+        self.puzzlePreview39.place(x=12, y=14)
 
-        self.libraryCardUploadButton39 = ctk.CTkButton(
-            self.libraryCard39,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton39.place(x=354, y=100)
-
-        self.libraryCard40 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton39 = ctk.CTkButton(
+            self.puzzleCard39,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard40.pack(side="top", fill="x", pady=5)
-        self.libraryCard40._ctkmaker_min = 20
-        self.libraryCard40._ctkmaker_fixed = True
+        self.puzzleButton39.place(x=124, y=70)
 
-        self.libraryCardTitle40 = ctk.CTkLabel(
-            self.libraryCard40,
-            width=200,
+        self.puzzleCard40 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard40.pack(side="top", fill="x", pady=4)
+        self.puzzleCard40._ctkmaker_min = 20
+        self.puzzleCard40._ctkmaker_fixed = True
+
+        self.puzzleCardTitle40 = ctk.CTkLabel(
+            self.puzzleCard40,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4507,58 +4144,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle40.place(x=12, y=10)
+        self.puzzleCardTitle40.place(x=108, y=12)
 
-        self.libraryCardPreview40 = ctk.CTkLabel(
-            self.libraryCard40,
-            width=102,
-            height=102,
+        self.puzzlePreview40 = ctk.CTkLabel(
+            self.puzzleCard40,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_40.png'), dark_image=Image.open('assets/images/puzzle_40.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_40.png'), dark_image=Image.open('assets/images/puzzle_40.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview40.place(x=12, y=36)
+        self.puzzlePreview40.place(x=12, y=14)
 
-        self.libraryCardUploadButton40 = ctk.CTkButton(
-            self.libraryCard40,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton40.place(x=354, y=100)
-
-        self.libraryCard41 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton40 = ctk.CTkButton(
+            self.puzzleCard40,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard41.pack(side="top", fill="x", pady=5)
-        self.libraryCard41._ctkmaker_min = 20
-        self.libraryCard41._ctkmaker_fixed = True
+        self.puzzleButton40.place(x=124, y=70)
 
-        self.libraryCardTitle41 = ctk.CTkLabel(
-            self.libraryCard41,
-            width=200,
+        self.puzzleCard41 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard41.pack(side="top", fill="x", pady=4)
+        self.puzzleCard41._ctkmaker_min = 20
+        self.puzzleCard41._ctkmaker_fixed = True
+
+        self.puzzleCardTitle41 = ctk.CTkLabel(
+            self.puzzleCard41,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4572,58 +4209,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle41.place(x=12, y=10)
+        self.puzzleCardTitle41.place(x=108, y=12)
 
-        self.libraryCardPreview41 = ctk.CTkLabel(
-            self.libraryCard41,
-            width=102,
-            height=102,
+        self.puzzlePreview41 = ctk.CTkLabel(
+            self.puzzleCard41,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_41.png'), dark_image=Image.open('assets/images/puzzle_41.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_41.png'), dark_image=Image.open('assets/images/puzzle_41.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview41.place(x=12, y=36)
+        self.puzzlePreview41.place(x=12, y=14)
 
-        self.libraryCardUploadButton41 = ctk.CTkButton(
-            self.libraryCard41,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton41.place(x=354, y=100)
-
-        self.libraryCard42 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton41 = ctk.CTkButton(
+            self.puzzleCard41,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard42.pack(side="top", fill="x", pady=5)
-        self.libraryCard42._ctkmaker_min = 20
-        self.libraryCard42._ctkmaker_fixed = True
+        self.puzzleButton41.place(x=124, y=70)
 
-        self.libraryCardTitle42 = ctk.CTkLabel(
-            self.libraryCard42,
-            width=200,
+        self.puzzleCard42 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard42.pack(side="top", fill="x", pady=4)
+        self.puzzleCard42._ctkmaker_min = 20
+        self.puzzleCard42._ctkmaker_fixed = True
+
+        self.puzzleCardTitle42 = ctk.CTkLabel(
+            self.puzzleCard42,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4637,58 +4274,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle42.place(x=12, y=10)
+        self.puzzleCardTitle42.place(x=108, y=12)
 
-        self.libraryCardPreview42 = ctk.CTkLabel(
-            self.libraryCard42,
-            width=102,
-            height=102,
+        self.puzzlePreview42 = ctk.CTkLabel(
+            self.puzzleCard42,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_42.png'), dark_image=Image.open('assets/images/puzzle_42.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_42.png'), dark_image=Image.open('assets/images/puzzle_42.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview42.place(x=12, y=36)
+        self.puzzlePreview42.place(x=12, y=14)
 
-        self.libraryCardUploadButton42 = ctk.CTkButton(
-            self.libraryCard42,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton42.place(x=354, y=100)
-
-        self.libraryCard43 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton42 = ctk.CTkButton(
+            self.puzzleCard42,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard43.pack(side="top", fill="x", pady=5)
-        self.libraryCard43._ctkmaker_min = 20
-        self.libraryCard43._ctkmaker_fixed = True
+        self.puzzleButton42.place(x=124, y=70)
 
-        self.libraryCardTitle43 = ctk.CTkLabel(
-            self.libraryCard43,
-            width=200,
+        self.puzzleCard43 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard43.pack(side="top", fill="x", pady=4)
+        self.puzzleCard43._ctkmaker_min = 20
+        self.puzzleCard43._ctkmaker_fixed = True
+
+        self.puzzleCardTitle43 = ctk.CTkLabel(
+            self.puzzleCard43,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4702,58 +4339,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle43.place(x=12, y=10)
+        self.puzzleCardTitle43.place(x=108, y=12)
 
-        self.libraryCardPreview43 = ctk.CTkLabel(
-            self.libraryCard43,
-            width=102,
-            height=102,
+        self.puzzlePreview43 = ctk.CTkLabel(
+            self.puzzleCard43,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_43.png'), dark_image=Image.open('assets/images/puzzle_43.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_43.png'), dark_image=Image.open('assets/images/puzzle_43.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview43.place(x=12, y=36)
+        self.puzzlePreview43.place(x=12, y=14)
 
-        self.libraryCardUploadButton43 = ctk.CTkButton(
-            self.libraryCard43,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton43.place(x=354, y=100)
-
-        self.libraryCard44 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton43 = ctk.CTkButton(
+            self.puzzleCard43,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard44.pack(side="top", fill="x", pady=5)
-        self.libraryCard44._ctkmaker_min = 20
-        self.libraryCard44._ctkmaker_fixed = True
+        self.puzzleButton43.place(x=124, y=70)
 
-        self.libraryCardTitle44 = ctk.CTkLabel(
-            self.libraryCard44,
-            width=200,
+        self.puzzleCard44 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard44.pack(side="top", fill="x", pady=4)
+        self.puzzleCard44._ctkmaker_min = 20
+        self.puzzleCard44._ctkmaker_fixed = True
+
+        self.puzzleCardTitle44 = ctk.CTkLabel(
+            self.puzzleCard44,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4767,58 +4404,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle44.place(x=12, y=10)
+        self.puzzleCardTitle44.place(x=108, y=12)
 
-        self.libraryCardPreview44 = ctk.CTkLabel(
-            self.libraryCard44,
-            width=102,
-            height=102,
+        self.puzzlePreview44 = ctk.CTkLabel(
+            self.puzzleCard44,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_44.png'), dark_image=Image.open('assets/images/puzzle_44.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_44.png'), dark_image=Image.open('assets/images/puzzle_44.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview44.place(x=12, y=36)
+        self.puzzlePreview44.place(x=12, y=14)
 
-        self.libraryCardUploadButton44 = ctk.CTkButton(
-            self.libraryCard44,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton44.place(x=354, y=100)
-
-        self.libraryCard45 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton44 = ctk.CTkButton(
+            self.puzzleCard44,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard45.pack(side="top", fill="x", pady=5)
-        self.libraryCard45._ctkmaker_min = 20
-        self.libraryCard45._ctkmaker_fixed = True
+        self.puzzleButton44.place(x=124, y=70)
 
-        self.libraryCardTitle45 = ctk.CTkLabel(
-            self.libraryCard45,
-            width=200,
+        self.puzzleCard45 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard45.pack(side="top", fill="x", pady=4)
+        self.puzzleCard45._ctkmaker_min = 20
+        self.puzzleCard45._ctkmaker_fixed = True
+
+        self.puzzleCardTitle45 = ctk.CTkLabel(
+            self.puzzleCard45,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4832,58 +4469,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle45.place(x=12, y=10)
+        self.puzzleCardTitle45.place(x=108, y=12)
 
-        self.libraryCardPreview45 = ctk.CTkLabel(
-            self.libraryCard45,
-            width=102,
-            height=102,
+        self.puzzlePreview45 = ctk.CTkLabel(
+            self.puzzleCard45,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_45.png'), dark_image=Image.open('assets/images/puzzle_45.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_45.png'), dark_image=Image.open('assets/images/puzzle_45.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview45.place(x=12, y=36)
+        self.puzzlePreview45.place(x=12, y=14)
 
-        self.libraryCardUploadButton45 = ctk.CTkButton(
-            self.libraryCard45,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton45.place(x=354, y=100)
-
-        self.libraryCard46 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton45 = ctk.CTkButton(
+            self.puzzleCard45,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard46.pack(side="top", fill="x", pady=5)
-        self.libraryCard46._ctkmaker_min = 20
-        self.libraryCard46._ctkmaker_fixed = True
+        self.puzzleButton45.place(x=124, y=70)
 
-        self.libraryCardTitle46 = ctk.CTkLabel(
-            self.libraryCard46,
-            width=200,
+        self.puzzleCard46 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard46.pack(side="top", fill="x", pady=4)
+        self.puzzleCard46._ctkmaker_min = 20
+        self.puzzleCard46._ctkmaker_fixed = True
+
+        self.puzzleCardTitle46 = ctk.CTkLabel(
+            self.puzzleCard46,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4897,58 +4534,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle46.place(x=12, y=10)
+        self.puzzleCardTitle46.place(x=108, y=12)
 
-        self.libraryCardPreview46 = ctk.CTkLabel(
-            self.libraryCard46,
-            width=102,
-            height=102,
+        self.puzzlePreview46 = ctk.CTkLabel(
+            self.puzzleCard46,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_46.png'), dark_image=Image.open('assets/images/puzzle_46.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_46.png'), dark_image=Image.open('assets/images/puzzle_46.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview46.place(x=12, y=36)
+        self.puzzlePreview46.place(x=12, y=14)
 
-        self.libraryCardUploadButton46 = ctk.CTkButton(
-            self.libraryCard46,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton46.place(x=354, y=100)
-
-        self.libraryCard47 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton46 = ctk.CTkButton(
+            self.puzzleCard46,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard47.pack(side="top", fill="x", pady=5)
-        self.libraryCard47._ctkmaker_min = 20
-        self.libraryCard47._ctkmaker_fixed = True
+        self.puzzleButton46.place(x=124, y=70)
 
-        self.libraryCardTitle47 = ctk.CTkLabel(
-            self.libraryCard47,
-            width=200,
+        self.puzzleCard47 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard47.pack(side="top", fill="x", pady=4)
+        self.puzzleCard47._ctkmaker_min = 20
+        self.puzzleCard47._ctkmaker_fixed = True
+
+        self.puzzleCardTitle47 = ctk.CTkLabel(
+            self.puzzleCard47,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -4962,58 +4599,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle47.place(x=12, y=10)
+        self.puzzleCardTitle47.place(x=108, y=12)
 
-        self.libraryCardPreview47 = ctk.CTkLabel(
-            self.libraryCard47,
-            width=102,
-            height=102,
+        self.puzzlePreview47 = ctk.CTkLabel(
+            self.puzzleCard47,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_47.png'), dark_image=Image.open('assets/images/puzzle_47.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_47.png'), dark_image=Image.open('assets/images/puzzle_47.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview47.place(x=12, y=36)
+        self.puzzlePreview47.place(x=12, y=14)
 
-        self.libraryCardUploadButton47 = ctk.CTkButton(
-            self.libraryCard47,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton47.place(x=354, y=100)
-
-        self.libraryCard48 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton47 = ctk.CTkButton(
+            self.puzzleCard47,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard48.pack(side="top", fill="x", pady=5)
-        self.libraryCard48._ctkmaker_min = 20
-        self.libraryCard48._ctkmaker_fixed = True
+        self.puzzleButton47.place(x=124, y=70)
 
-        self.libraryCardTitle48 = ctk.CTkLabel(
-            self.libraryCard48,
-            width=200,
+        self.puzzleCard48 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard48.pack(side="top", fill="x", pady=4)
+        self.puzzleCard48._ctkmaker_min = 20
+        self.puzzleCard48._ctkmaker_fixed = True
+
+        self.puzzleCardTitle48 = ctk.CTkLabel(
+            self.puzzleCard48,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -5027,58 +4664,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle48.place(x=12, y=10)
+        self.puzzleCardTitle48.place(x=108, y=12)
 
-        self.libraryCardPreview48 = ctk.CTkLabel(
-            self.libraryCard48,
-            width=102,
-            height=102,
+        self.puzzlePreview48 = ctk.CTkLabel(
+            self.puzzleCard48,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_48.png'), dark_image=Image.open('assets/images/puzzle_48.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_48.png'), dark_image=Image.open('assets/images/puzzle_48.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview48.place(x=12, y=36)
+        self.puzzlePreview48.place(x=12, y=14)
 
-        self.libraryCardUploadButton48 = ctk.CTkButton(
-            self.libraryCard48,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton48.place(x=354, y=100)
-
-        self.libraryCard49 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton48 = ctk.CTkButton(
+            self.puzzleCard48,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard49.pack(side="top", fill="x", pady=5)
-        self.libraryCard49._ctkmaker_min = 20
-        self.libraryCard49._ctkmaker_fixed = True
+        self.puzzleButton48.place(x=124, y=70)
 
-        self.libraryCardTitle49 = ctk.CTkLabel(
-            self.libraryCard49,
-            width=200,
+        self.puzzleCard49 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard49.pack(side="top", fill="x", pady=4)
+        self.puzzleCard49._ctkmaker_min = 20
+        self.puzzleCard49._ctkmaker_fixed = True
+
+        self.puzzleCardTitle49 = ctk.CTkLabel(
+            self.puzzleCard49,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -5092,58 +4729,58 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle49.place(x=12, y=10)
+        self.puzzleCardTitle49.place(x=108, y=12)
 
-        self.libraryCardPreview49 = ctk.CTkLabel(
-            self.libraryCard49,
-            width=102,
-            height=102,
+        self.puzzlePreview49 = ctk.CTkLabel(
+            self.puzzleCard49,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_49.png'), dark_image=Image.open('assets/images/puzzle_49.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_49.png'), dark_image=Image.open('assets/images/puzzle_49.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview49.place(x=12, y=36)
+        self.puzzlePreview49.place(x=12, y=14)
 
-        self.libraryCardUploadButton49 = ctk.CTkButton(
-            self.libraryCard49,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
-            text='Upload board',
-            text_color='#ffffff',
-            full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
-        )
-        self.libraryCardUploadButton49.place(x=354, y=100)
-
-        self.libraryCard50 = ctk.CTkFrame(
-            self.libraryList,
-            width=470,
-            height=150,
+        self.puzzleButton49 = ctk.CTkButton(
+            self.puzzleCard49,
+            width=112,
+            height=30,
             corner_radius=6,
             border_width=1,
-            border_color='#1c2531',
-            fg_color='#0f151e',
+            border_color='#111111',
+            text='Upload board',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCard50.pack(side="top", fill="x", pady=5)
-        self.libraryCard50._ctkmaker_min = 20
-        self.libraryCard50._ctkmaker_fixed = True
+        self.puzzleButton49.place(x=124, y=70)
 
-        self.libraryCardTitle50 = ctk.CTkLabel(
-            self.libraryCard50,
-            width=200,
+        self.puzzleCard50 = ctk.CTkFrame(
+            self.puzzleDrawerList,
+            width=248,
+            height=112,
+            corner_radius=6,
+            border_width=1,
+            border_color='#d0d0d0',
+            fg_color='#ffffff',
+        )
+        self.puzzleCard50.pack(side="top", fill="x", pady=4)
+        self.puzzleCard50._ctkmaker_min = 20
+        self.puzzleCard50._ctkmaker_fixed = True
+
+        self.puzzleCardTitle50 = ctk.CTkLabel(
+            self.puzzleCard50,
+            width=130,
             height=22,
             corner_radius=0,
             border_width=0,
@@ -5157,43 +4794,115 @@ class SudokuSolver(ctk.CTk):
             font_wrap=True,
             anchor='w',
             justify='center',
-            text_color='#e6edf3',
+            text_color='#111111',
             text_color_disabled='#a0a0a0',
             compound='left',
             full_circle=True,
             unified_bind=True,
-            font=ctk.CTkFont(family='Consolas', size=13, weight="bold", slant="roman"),
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="bold", slant="roman"),
         )
-        self.libraryCardTitle50.place(x=12, y=10)
+        self.puzzleCardTitle50.place(x=108, y=12)
 
-        self.libraryCardPreview50 = ctk.CTkLabel(
-            self.libraryCard50,
-            width=102,
-            height=102,
+        self.puzzlePreview50 = ctk.CTkLabel(
+            self.puzzleCard50,
+            width=84,
+            height=84,
             fg_color='transparent',
             text='',
-            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_50.png'), dark_image=Image.open('assets/images/puzzle_50.png'), size=(102, 102), preserve_aspect=True),
+            image=ctk.CTkImage(light_image=Image.open('assets/images/puzzle_50.png'), dark_image=Image.open('assets/images/puzzle_50.png'), size=(84, 84), preserve_aspect=True),
             compound="left",
         )
-        self.libraryCardPreview50.place(x=12, y=36)
+        self.puzzlePreview50.place(x=12, y=14)
 
-        self.libraryCardUploadButton50 = ctk.CTkButton(
-            self.libraryCard50,
-            width=104,
-            height=28,
-            corner_radius=4,
-            border_width=0,
-            border_color='#efefef',
+        self.puzzleButton50 = ctk.CTkButton(
+            self.puzzleCard50,
+            width=112,
+            height=30,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
             text='Upload board',
-            text_color='#ffffff',
+            text_color='#111111',
             full_circle=True,
-            fg_color='#3d9bff',
-            pressed_color='#307ac8',
-            font=ctk.CTkFont(family='Consolas', size=11, weight="bold", slant="roman"),
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
-        self.libraryCardUploadButton50.place(x=354, y=100)
+        self.puzzleButton50.place(x=124, y=70)
 
-        self.libraryList.bind("<Configure>", lambda _e, _c=self.libraryList: ctk.balance_pack(_c, 'height'), add="+")
+        self.puzzleDrawerList.bind("<Configure>", lambda _e, _c=self.puzzleDrawerList: ctk.balance_pack(_c, 'height'), add="+")
+
+        self.undoButton = ctk.CTkButton(
+            self,
+            width=40,
+            height=36,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
+            image=ctk.CTkImage(light_image=Image.open('assets/icons/undo-2.png'), dark_image=Image.open('assets/icons/undo-2.png'), size=(20, 20)),
+            image_color='#111111',
+        )
+        self.undoButton.place(x=397, y=66)
+
+        self.redoButton = ctk.CTkButton(
+            self,
+            width=40,
+            height=36,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
+            image=ctk.CTkImage(light_image=Image.open('assets/icons/redo-2.png'), dark_image=Image.open('assets/icons/redo-2.png'), size=(20, 20)),
+            image_color='#111111',
+        )
+        self.redoButton.place(x=445, y=66)
+
+        self.hintButton = ctk.CTkButton(
+            self,
+            width=44,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
+            image=ctk.CTkImage(light_image=Image.open('assets/icons/lightbulb.png'), dark_image=Image.open('assets/icons/lightbulb.png'), size=(22, 22)),
+            image_color='#111111',
+        )
+        self.hintButton.place(x=460, y=14)
+
+        self.menuButton = ctk.CTkButton(
+            self,
+            width=44,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            pressed_color='#c8c8c8',
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
+            image=ctk.CTkImage(light_image=Image.open('assets/icons/menu.png'), dark_image=Image.open('assets/icons/menu.png'), size=(22, 22)),
+            image_color='#111111',
+        )
+        self.menuButton.place(x=16, y=14)
 
 
 
