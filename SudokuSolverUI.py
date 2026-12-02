@@ -9,7 +9,7 @@ class SudokuSolver(ctk.CTk):
         super().__init__()
         ctk.register_project_fonts(self, Path(__file__).resolve().parent / "assets" / "fonts")
         self.title("Sudoku Solver")
-        self.geometry("520x710")
+        self.geometry("520x760")
         self.resizable(False, False)
         self.configure(fg_color="#ffffff")
         self._build_ui()
@@ -17,7 +17,7 @@ class SudokuSolver(ctk.CTk):
     def _build_ui(self):
         self.scoreLabel = ctk.CTkLabel(
             self,
-            width=250,
+            width=350,
             height=30,
             corner_radius=0,
             border_width=0,
@@ -1446,6 +1446,221 @@ class SudokuSolver(ctk.CTk):
         )
         self.boardCellR8C8.place(x=98, y=98)
 
+        self.numberPickerLabel = ctk.CTkLabel(
+            self,
+            width=450,
+            height=40,
+            corner_radius=0,
+            border_width=0,
+            border_color='#565b5e',
+            padx=0,
+            pady=0,
+            cursor='',
+            takefocus=False,
+            fg_color='transparent',
+            text='Click a square to see which numbers fit.',
+            font_wrap=True,
+            justify='center',
+            text_color='#555555',
+            text_color_disabled='#a0a0a0',
+            compound='left',
+            full_circle=True,
+            unified_bind=True,
+            font=ctk.CTkFont(family='Segoe UI', size=13, weight="normal", slant="roman"),
+        )
+        self.numberPickerLabel.place(x=35, y=574)
+
+        self.numberPicker = ctk.CTkFrame(
+            self,
+            width=450,
+            height=40,
+            corner_radius=0,
+            border_width=0,
+            border_color='#565b5e',
+            fg_color='#ffffff',
+        )
+        self.numberPicker.place(x=35, y=574)
+
+        self.numberPickerButton1 = ctk.CTkButton(
+            self.numberPicker,
+            width=42,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='1',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            hover_color='#f5f5f5',
+            pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
+            font=ctk.CTkFont(family='Consolas', size=20, weight="normal", slant="roman"),
+        )
+        self.numberPickerButton1.place(x=0, y=0)
+
+        self.numberPickerButton2 = ctk.CTkButton(
+            self.numberPicker,
+            width=42,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='2',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            hover_color='#f5f5f5',
+            pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
+            font=ctk.CTkFont(family='Consolas', size=20, weight="normal", slant="roman"),
+        )
+        self.numberPickerButton2.place(x=51, y=0)
+
+        self.numberPickerButton3 = ctk.CTkButton(
+            self.numberPicker,
+            width=42,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='3',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            hover_color='#f5f5f5',
+            pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
+            font=ctk.CTkFont(family='Consolas', size=20, weight="normal", slant="roman"),
+        )
+        self.numberPickerButton3.place(x=102, y=0)
+
+        self.numberPickerButton4 = ctk.CTkButton(
+            self.numberPicker,
+            width=42,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='4',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            hover_color='#f5f5f5',
+            pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
+            font=ctk.CTkFont(family='Consolas', size=20, weight="normal", slant="roman"),
+        )
+        self.numberPickerButton4.place(x=153, y=0)
+
+        self.numberPickerButton5 = ctk.CTkButton(
+            self.numberPicker,
+            width=42,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='5',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            hover_color='#f5f5f5',
+            pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
+            font=ctk.CTkFont(family='Consolas', size=20, weight="normal", slant="roman"),
+        )
+        self.numberPickerButton5.place(x=204, y=0)
+
+        self.numberPickerButton6 = ctk.CTkButton(
+            self.numberPicker,
+            width=42,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='6',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            hover_color='#f5f5f5',
+            pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
+            font=ctk.CTkFont(family='Consolas', size=20, weight="normal", slant="roman"),
+        )
+        self.numberPickerButton6.place(x=255, y=0)
+
+        self.numberPickerButton7 = ctk.CTkButton(
+            self.numberPicker,
+            width=42,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='7',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            hover_color='#f5f5f5',
+            pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
+            font=ctk.CTkFont(family='Consolas', size=20, weight="normal", slant="roman"),
+        )
+        self.numberPickerButton7.place(x=306, y=0)
+
+        self.numberPickerButton8 = ctk.CTkButton(
+            self.numberPicker,
+            width=42,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='8',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            hover_color='#f5f5f5',
+            pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
+            font=ctk.CTkFont(family='Consolas', size=20, weight="normal", slant="roman"),
+        )
+        self.numberPickerButton8.place(x=357, y=0)
+
+        self.numberPickerButton9 = ctk.CTkButton(
+            self.numberPicker,
+            width=42,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='9',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            hover_color='#f5f5f5',
+            pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
+            font=ctk.CTkFont(family='Consolas', size=20, weight="normal", slant="roman"),
+        )
+        self.numberPickerButton9.place(x=408, y=0)
+
         self.clearBoardButton = ctk.CTkButton(
             self,
             width=142,
@@ -1457,10 +1672,14 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
         )
-        self.clearBoardButton.place(x=35, y=582)
+        self.clearBoardButton.place(x=35, y=632)
 
         self.resetBoardButton = ctk.CTkButton(
             self,
@@ -1473,10 +1692,14 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
         )
-        self.resetBoardButton.place(x=189, y=582)
+        self.resetBoardButton.place(x=189, y=632)
 
         self.randomizeBoardButton = ctk.CTkButton(
             self,
@@ -1489,10 +1712,14 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
         )
-        self.randomizeBoardButton.place(x=343, y=582)
+        self.randomizeBoardButton.place(x=343, y=632)
 
         self.solveBoardButton = ctk.CTkButton(
             self,
@@ -1505,10 +1732,14 @@ class SudokuSolver(ctk.CTk):
             text_color='#ffffff',
             full_circle=True,
             fg_color='#111111',
+            hover_color='#101010',
             pressed_color='#0d0d0d',
+            fg_color_disabled='#191919',
+            text_color_disabled='#7c7c7c',
+            border_color_disabled='#8a8a8a',
             font=ctk.CTkFont(family='Segoe UI', size=16, weight="bold", slant="roman"),
         )
-        self.solveBoardButton.place(x=35, y=640)
+        self.solveBoardButton.place(x=35, y=690)
 
         self.seeSolutionButton = ctk.CTkButton(
             self,
@@ -1521,15 +1752,39 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=16, weight="normal", slant="roman"),
         )
-        self.seeSolutionButton.place(x=266, y=640)
+        self.seeSolutionButton.place(x=266, y=690)
+
+        self.makeOwnButton = ctk.CTkButton(
+            self,
+            width=180,
+            height=40,
+            corner_radius=6,
+            border_width=1,
+            border_color='#111111',
+            text='Make Your Own',
+            text_color='#111111',
+            full_circle=True,
+            fg_color='#ffffff',
+            hover_color='#f5f5f5',
+            pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
+            font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
+        )
+        self.makeOwnButton.place(x=170, y=14)
 
         self.puzzleDrawer = ctk.CTkFrame(
             self,
             width=300,
-            height=710,
+            height=760,
             corner_radius=0,
             border_width=1,
             border_color='#d0d0d0',
@@ -1565,7 +1820,7 @@ class SudokuSolver(ctk.CTk):
         self.puzzleDrawerList = ctk.CTkScrollableFrame(
             self,
             width=276,
-            height=630,
+            height=680,
             corner_radius=0,
             border_width=0,
             border_color='#565b5e',
@@ -1577,7 +1832,7 @@ class SudokuSolver(ctk.CTk):
             fg_color='#f4f4f4',
         )
         self.puzzleDrawerList.place(x=12, y=66)
-        self.puzzleDrawerList._parent_frame.configure(width=276, height=630)
+        self.puzzleDrawerList._parent_frame.configure(width=276, height=680)
         self.puzzleDrawerList._parent_frame.grid_propagate(False)
 
         self.puzzleCard01 = ctk.CTkFrame(
@@ -1640,7 +1895,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton01.place(x=124, y=70)
@@ -1705,7 +1964,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton02.place(x=124, y=70)
@@ -1770,7 +2033,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton03.place(x=124, y=70)
@@ -1835,7 +2102,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton04.place(x=124, y=70)
@@ -1900,7 +2171,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton05.place(x=124, y=70)
@@ -1965,7 +2240,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton06.place(x=124, y=70)
@@ -2030,7 +2309,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton07.place(x=124, y=70)
@@ -2095,7 +2378,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton08.place(x=124, y=70)
@@ -2160,7 +2447,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton09.place(x=124, y=70)
@@ -2225,7 +2516,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton10.place(x=124, y=70)
@@ -2290,7 +2585,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton11.place(x=124, y=70)
@@ -2355,7 +2654,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton12.place(x=124, y=70)
@@ -2420,7 +2723,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton13.place(x=124, y=70)
@@ -2485,7 +2792,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton14.place(x=124, y=70)
@@ -2550,7 +2861,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton15.place(x=124, y=70)
@@ -2615,7 +2930,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton16.place(x=124, y=70)
@@ -2680,7 +2999,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton17.place(x=124, y=70)
@@ -2745,7 +3068,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton18.place(x=124, y=70)
@@ -2810,7 +3137,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton19.place(x=124, y=70)
@@ -2875,7 +3206,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton20.place(x=124, y=70)
@@ -2940,7 +3275,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton21.place(x=124, y=70)
@@ -3005,7 +3344,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton22.place(x=124, y=70)
@@ -3070,7 +3413,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton23.place(x=124, y=70)
@@ -3135,7 +3482,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton24.place(x=124, y=70)
@@ -3200,7 +3551,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton25.place(x=124, y=70)
@@ -3265,7 +3620,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton26.place(x=124, y=70)
@@ -3330,7 +3689,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton27.place(x=124, y=70)
@@ -3395,7 +3758,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton28.place(x=124, y=70)
@@ -3460,7 +3827,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton29.place(x=124, y=70)
@@ -3525,7 +3896,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton30.place(x=124, y=70)
@@ -3590,7 +3965,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton31.place(x=124, y=70)
@@ -3655,7 +4034,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton32.place(x=124, y=70)
@@ -3720,7 +4103,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton33.place(x=124, y=70)
@@ -3785,7 +4172,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton34.place(x=124, y=70)
@@ -3850,7 +4241,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton35.place(x=124, y=70)
@@ -3915,7 +4310,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton36.place(x=124, y=70)
@@ -3980,7 +4379,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton37.place(x=124, y=70)
@@ -4045,7 +4448,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton38.place(x=124, y=70)
@@ -4110,7 +4517,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton39.place(x=124, y=70)
@@ -4175,7 +4586,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton40.place(x=124, y=70)
@@ -4240,7 +4655,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton41.place(x=124, y=70)
@@ -4305,7 +4724,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton42.place(x=124, y=70)
@@ -4370,7 +4793,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton43.place(x=124, y=70)
@@ -4435,7 +4862,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton44.place(x=124, y=70)
@@ -4500,7 +4931,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton45.place(x=124, y=70)
@@ -4565,7 +5000,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton46.place(x=124, y=70)
@@ -4630,7 +5069,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton47.place(x=124, y=70)
@@ -4695,7 +5138,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton48.place(x=124, y=70)
@@ -4760,7 +5207,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton49.place(x=124, y=70)
@@ -4825,7 +5276,11 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=12, weight="normal", slant="roman"),
         )
         self.puzzleButton50.place(x=124, y=70)
@@ -4843,7 +5298,12 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            image_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
             image=ctk.CTkImage(light_image=Image.open('assets/icons/undo-2.png'), dark_image=Image.open('assets/icons/undo-2.png'), size=(20, 20)),
             image_color='#111111',
@@ -4861,7 +5321,12 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            image_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
             image=ctk.CTkImage(light_image=Image.open('assets/icons/redo-2.png'), dark_image=Image.open('assets/icons/redo-2.png'), size=(20, 20)),
             image_color='#111111',
@@ -4879,7 +5344,12 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            image_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
             image=ctk.CTkImage(light_image=Image.open('assets/icons/lightbulb.png'), dark_image=Image.open('assets/icons/lightbulb.png'), size=(22, 22)),
             image_color='#111111',
@@ -4897,7 +5367,12 @@ class SudokuSolver(ctk.CTk):
             text_color='#111111',
             full_circle=True,
             fg_color='#ffffff',
+            hover_color='#f5f5f5',
             pressed_color='#c8c8c8',
+            fg_color_disabled='#767676',
+            text_color_disabled='#1d1d1d',
+            image_color_disabled='#1d1d1d',
+            border_color_disabled='#1b1b1b',
             font=ctk.CTkFont(family='Segoe UI', size=14, weight="normal", slant="roman"),
             image=ctk.CTkImage(light_image=Image.open('assets/icons/menu.png'), dark_image=Image.open('assets/icons/menu.png'), size=(22, 22)),
             image_color='#111111',
