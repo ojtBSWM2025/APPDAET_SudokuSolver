@@ -33,7 +33,35 @@ class SudokuSolverClass(SudokuSolver):
             #theres no puzzle at the start so every square is "user" (urs to type in)
             self.kinds = self.makeKinds("user")
 
+            #number picker = the 1-9 row under the board
+            #u click a square, n the numbers that cant go there get crossed out (same Candidates list Backtrack uses)
+            self.pickedSquare = None #the square u clicked on last, like (row, col). None = u havent clicked one yet
+            self.pickedBackground = "#dbeafe" #light blue, so u can see which square the picker is for
+            self.pickerFont = ctk.CTkFont(family="Consolas", size=20) #numbers that CAN go in the square
+            self.crossedFont = ctk.CTkFont(family="Consolas", size=20, overstrike=True) #overstrike = crossed out, for numbers that CANT go there
+            for num in range(1, 10):
+                button = getattr(self, f"numberPickerButton{num}") #numberPickerButton1 to numberPickerButton9
+                button.configure(command=lambda n=num: self.onNumberPicked(n)) #puts that number in the picked square
+                #how a crossed out number looks (disabled = cant be clicked): white with light grey text n border
+                button.configure(fg_color_disabled="#ffffff", text_color_disabled="#b5b5b5", border_color_disabled="#dddddd")
+
+            #clash marks: when u press the lightbulb n some numbers clash, those squares turn light red
+            self.clashSquares = [] #the squares the lightbulb marked, like [(0, 3), (0, 7)]. empty = nothing marked
+            self.clashBackground = "#fecaca" #light red
+            self.clashMessage = "The red squares clash. Fix them first."
+            self.labelBeforeClash = None #what the score text said before the clash message, so we can put it back once theyre fixed
+
+            #make ur own puzzle: on a clean slate (no puzzle on the board) u type ur own puzzle n press See Solution
+            self.ownPuzzle = None #ur own puzzle's clues once See Solution solved it (None = u havent made one)
+            self.invalidMessage = "Invalid puzzle: the red squares clash." #only for ur OWN puzzle (the 50 never clash)
+            self.makeOwnButton.configure(command=self.onMakeOwnClicked)
+            #how it looks greyed out (a puzzle is on the board): white with light grey text n border, same as a crossed out 1-9 number
+            self.makeOwnButton.configure(fg_color_disabled="#ffffff", text_color_disabled="#b5b5b5", border_color_disabled="#dddddd")
+
             self.solveBoardButton.configure(command=self.onSolveClicked)
+            #Solve is black n CTkMaker's hover can only make colours darker (black cant get any darker),
+            #so we make it go dark grey when ur mouse is on it here instead (same grey as the black 1-9 picker button)
+            self.solveBoardButton.configure(hover_color="#333333")
             for number in range(1, 51):
                 button = getattr(self, f"puzzleButton{number:02d}") #the "Upload board" button on each card in the drawer
                 button.configure(command=lambda n=number: self.onUploadClicked(n)) #loads that puzzle, then closes the drawer
@@ -58,6 +86,7 @@ class SudokuSolverClass(SudokuSolver):
                     square = getattr(self, f"boardCellR{row}C{col}")
                     square.bind("<Key>", lambda event, r=row, c=col: self.stopTypingOnClue(event, r, c)) #clues are locked, ts stops u typing/deleting in them
                     square.bind("<KeyRelease>", lambda event, r=row, c=col: self.onSquareTyped(r, c)) #every time you type, colour it blue + remember it for undo
+                    square.bind("<FocusIn>", lambda event, r=row, c=col: self.onSquarePicked(r, c)) #clicking (or tabbing into) a square picks it for the number picker
                     self.styleSquare(row, col) #gives every square its starting look (white square, blue text)
             self.undoButton.configure(command=self.onUndoClicked)
             self.redoButton.configure(command=self.onRedoClicked)
@@ -67,6 +96,10 @@ class SudokuSolverClass(SudokuSolver):
 
             #see solution: fills in the whole answer (Solve only gives u a score now)
             self.seeSolutionButton.configure(command=self.onSeeSolutionClicked)
+
+            #no square is picked yet, so this shows the little "Click a square" message instead of the 1-9 row
+            self.updatePicker()
+            self.updateMakeOwnButton() #the board starts empty (clean slate), so Make Your Own can be used
     def setStatus(self, title, detailed, type): #fixes the statust
                 color = "#e6edf3" #defailt
                     
@@ -83,7 +116,7 @@ class SudokuSolverClass(SudokuSolver):
         if self.puzzleIsOnScreen() == False: #no puzzle = nothing to compare ur answers to
             self.setStatus("Load a puzzle first to get a score.", "", 1)
             return
-        puzzle = PROBLEMS[self.currentIndex - 1] #the ORIGINAL puzzle, so ur numbers cant mess up the right answers
+        puzzle = self.originalPuzzle() #the ORIGINAL puzzle, so ur numbers cant mess up the right answers
         self.startSolving(puzzle, self.showScore) #works out the right answers in the background, then calls showScore
 
     def showScore(self, solution): #gets called with the solved puzzle once the background solver is done
@@ -145,7 +178,14 @@ class SudokuSolverClass(SudokuSolver):
     def GenerateBoard(self, index): #generate UI of board based on the current puzzle when clicked on a puzzle button
         #Output to the UI board the current board (self.board)
         self.currentIndex = index
-        self.board = copy.deepcopy(PROBLEMS[index - 1]) #this allows us to copy the current puzzle into the board, so we can work with it without changing the original puzzle
+        if index is None: #None = ur OWN puzzle (Make Your Own), not one of the 50
+            self.board = copy.deepcopy(self.ownPuzzle)
+        else:
+            self.ownPuzzle = None #one of the 50 is loaded, so ur own puzzle is gone
+            self.board = copy.deepcopy(PROBLEMS[index - 1]) #this allows us to copy the current puzzle into the board, so we can work with it without changing the original puzzle
+        self.pickedSquare = None #new puzzle, so no square is picked for the 1-9 picker yet
+        self.clashSquares = [] #n no squares are marked as clashing either
+        self.focus_set() #takes the typing cursor out of the board too, so clicking any square picks it again
 
         for row in range(9):
             for col in range(9):
@@ -166,8 +206,10 @@ class SudokuSolverClass(SudokuSolver):
         self.lastKinds = copy.deepcopy(self.kinds)
 
         #new puzzle = fresh start, so put the score text back how it was at the start
-        #(gets rid of old messages like "Fix the clashing numbers first." from the last puzzle)
+        #(gets rid of old messages like "Invalid puzzle: the red squares clash." from the last puzzle)
         self.scoreLabel.configure(text="Score: 0 / 81", text_color="#111111") #same text + black colour as in SudokuSolverUI.py
+        self.updatePicker() #new numbers on the board, so the crossed out ones change too
+        self.updateMakeOwnButton() #a puzzle is on the board now, so Make Your Own gets greyed out
 
         #button to relate to the puzzle
         
@@ -217,6 +259,22 @@ class SudokuSolverClass(SudokuSolver):
 
 
 
+    def Candidates(self, board, row, col): #candidate checking: makes the list of numbers that can still go in this square
+        #starts with 1-9 n crosses out every number thats already in the square's row, column or 3x3 box
+        options = []
+        for num in range(1, 10): #goes thru 1-9
+            if self.LocationValidator(board, row, col, num): #not in its row, column or 3x3 box already, so it doesnt get crossed out
+                options.append(num)
+        return options #whats left = the only numbers that can go here (empty list = nothing fits, so a number before this is wrong)
+
+    def EverySquareHasCandidates(self, board, emptySquares): #candidate checking BEFORE backtracking starts
+        #if any empty square already has all 9 numbers crossed out, the board can never be solved,
+        #so we can say "no solution" straight away instead of backtracking for ages (or until the 15 second limit)
+        for square in emptySquares:
+            if len(self.Candidates(board, square[0], square[1])) == 0: #nothing left on its list
+                return False
+        return True
+
     def Backtrack(self, board, emptySquares, i):
         #this easily just combines location validator and current square
         #emptySquares = the list from CurrentSquare, i = which empty square on the list we're filling rn (0 = the first one)
@@ -228,15 +286,14 @@ class SudokuSolverClass(SudokuSolver):
             return True
         row, col = emptySquares[i] #the square to work on, straight from the list (no for loop!!)
 
-        for num in range(1, 10): #this loops through the numbers 1-9 to see if they are valid in the current square
-            if self.LocationValidator(board, row, col, num): #if the number is valid in the current square
-                board[row][col] = num #this is so the next call sees it, when the next cals locationValidator looks @ row/column/box the num is placed in
-                if self.Backtrack(board, emptySquares, i + 1): #redoes it recursively for the NEXT empty square on the list
-                    return True #if it can be solved, it returns true
-                board[row][col] = 0 #essentially undoes it if its not valid so it tries next number, the most IMPORTANT part (inside the if now, we only undo what we placed)
+        options = self.Candidates(board, row, col) #the list of numbers that can go in this square (the rest got crossed out)
+        for num in options: #tries each number left on the list, one at a time
+            board[row][col] = num #this is so the next call sees it, when the next call's Candidates looks @ row/column/box the num is placed in
+            if self.Backtrack(board, emptySquares, i + 1): #redoes it recursively for the NEXT empty square on the list
+                return True #if it can be solved, it returns true
+            board[row][col] = 0 #essentially undoes it if it didnt work out so it tries the next number on the list, the most IMPORTANT part
 
-
-        return False #this returns false if it ccannot be solved
+        return False #this returns false if it ccannot be solved (every number on the list hit a dead end, or the list was empty)
     
     """ are you catching my drift? - AZ
     
@@ -260,7 +317,9 @@ class SudokuSolverClass(SudokuSolver):
             
 
     def onResetClicked(self): #if reset is clicked, then it js resets back to the problem set from earlier
-        if self.currentIndex is not None: 
+        if self.ownPuzzle is not None: #ur own puzzle (Make Your Own): puts ur own clues back
+            self.GenerateBoard(None)
+        elif self.currentIndex is not None:
             self.GenerateBoard(self.currentIndex)
             
 
@@ -288,14 +347,20 @@ class SudokuSolverClass(SudokuSolver):
         square = getattr(self, f"boardCellR{row}C{col}") #gets the square widget
         kind = self.kinds[row][col] #who put the number there
 
+        background = self.normalBackground #white normally
+        if self.pickedSquare == (row, col): #the square the 1-9 picker is for
+            background = self.pickedBackground #light blue so u can see which one it is
+        if (row, col) in self.clashSquares: #the lightbulb found out this number clashes with another one
+            background = self.clashBackground #light red (beats light blue so u dont miss it)
+
         if kind == "clue": #came with the puzzle: grey square, bold black number
             square.configure(fg_color=self.clueBackground, text_color=self.clueColor, font=self.boldFont)
         elif kind == "computer": #hint or see solution put it there: white square, green number
-            square.configure(fg_color=self.normalBackground, text_color=self.computerColor, font=self.normalFont)
+            square.configure(fg_color=background, text_color=self.computerColor, font=self.normalFont)
         elif kind == "wrong": #Solve found out its wrong: white square, red number
-            square.configure(fg_color=self.normalBackground, text_color=self.wrongColor, font=self.normalFont)
+            square.configure(fg_color=background, text_color=self.wrongColor, font=self.normalFont)
         else: #"user" = u typed it (or its empty n waiting for u): white square, blue number
-            square.configure(fg_color=self.normalBackground, text_color=self.userColor, font=self.normalFont)
+            square.configure(fg_color=background, text_color=self.userColor, font=self.normalFont)
 
     def onSquareTyped(self, row, col): #runs every time u let go of a key inside a square
         if self.kinds[row][col] == "clue": #clues are locked so nothing changed, js ignore it
@@ -366,6 +431,9 @@ class SudokuSolverClass(SudokuSolver):
                 if board[row][col] != 0:
                     square.insert(0, str(board[row][col]))
                 self.styleSquare(row, col) #clue = grey n bold, urs = blue, computer = green
+        self.updateClashes() #undo/redo might have fixed a clash, so take the light red off those
+        self.updatePicker() #undo/redo changed the board, so the crossed out numbers might be different now
+        self.updateMakeOwnButton() #undo/redo might have brought the clues back (or taken them away)
 
     def recordChange(self, event=None): #remembers the board (n who put each number there) before each change
         newBoard = self.readBoard()
@@ -374,6 +442,9 @@ class SudokuSolverClass(SudokuSolver):
             self.future = [] #a new change means there is nothing left to redo
             self.lastBoard = newBoard
             self.lastKinds = copy.deepcopy(self.kinds) #deepcopy so changing self.kinds later doesnt change this too
+        self.updateClashes() #if u fixed a clashing number, it goes back to its normal colour
+        self.updatePicker() #the board changed, so the crossed out numbers might be different now
+        self.updateMakeOwnButton() #Clear takes the clues away, so Make Your Own can be used again
 
     def onUndoClicked(self):
         if len(self.history) == 0: #nothing to undo
@@ -397,19 +468,20 @@ class SudokuSolverClass(SudokuSolver):
 
     # ---------------- lightbulb hint ----------------
 
-    def onHintClicked(self): #fills the first empty square with its correct number
+    def onHintClicked(self): #fills the first empty square with its correct number (or shows u which numbers clash)
         board = self.readBoard()
+        clashes = self.FindClashes(board) #every square whose number is already in its row, column or 3x3 box
+        if len(clashes) > 0: #a board with clashing numbers can't be solved, so show WHERE they are instead of a hint
+            self.showClashes(clashes, self.clashMessage)
+            return
+
         emptySquares = self.CurrentSquare(board) #CurrentSquare gives a LIST now, not one square
         if len(emptySquares) == 0: #empty list = no empty squares
             self.setStatus("No empty squares left.", "", 1)
             return
 
-        if self.BoardIsValid(board) == False: #a board with clashing numbers can't be solved, so stop here
-            self.setStatus("Fix the clashing numbers first.", "", 3)
-            return
-
         if self.puzzleIsOnScreen(): #a puzzle is on screen: solve the ORIGINAL puzzle, so the hint is right even if ur entries are wrong
-            target = PROBLEMS[self.currentIndex - 1]
+            target = self.originalPuzzle()
         else: #ur own board: solve what is on screen
             target = board
         self.startSolving(target, self.showHint) #solves in the background, then calls showHint
@@ -430,6 +502,38 @@ class SudokuSolverClass(SudokuSolver):
         self.styleSquare(row, col)
         self.recordChange() #so Undo can take the hint back
 
+    def FindClashes(self, board): #makes a list of every square whose number is ALREADY somewhere else in its row, column or 3x3 box
+        clashes = []
+        for row in range(9):
+            for col in range(9):
+                if board[row][col] != 0: #only squares that have a number
+                    if self.LocationValidator(board, row, col, board[row][col]) == False: #same number somewhere else in its row/column/box
+                        clashes.append((row, col))
+        return clashes
+
+    def showClashes(self, clashes, message): #turns the clashing squares light red n shows the message (lightbulb or invalid puzzle)
+        self.clashSquares = clashes
+        for square in clashes:
+            self.styleSquare(square[0], square[1]) #clues stay grey tho, a clue is always right so its never the clue's fault
+        if self.scoreLabel.cget("text") not in [self.clashMessage, self.invalidMessage]: #remember what it said before (not if its already a clash message, like pressing it twice)
+            self.labelBeforeClash = [self.scoreLabel.cget("text"), self.scoreLabel.cget("text_color")]
+        self.setStatus(message, "", 3)
+
+    def updateClashes(self): #runs after every change, takes the light red off the squares that dont clash anymore
+        if len(self.clashSquares) == 0: #nothing is marked, so nothing to do
+            return
+        stillClashing = self.FindClashes(self.readBoard())
+        oldClashes = self.clashSquares
+        self.clashSquares = []
+        for square in oldClashes:
+            if square in stillClashing: #still clashes, so it stays light red
+                self.clashSquares.append(square)
+        for square in oldClashes:
+            if square not in self.clashSquares: #fixed!! back to its normal colour
+                self.styleSquare(square[0], square[1])
+        if len(self.clashSquares) == 0 and self.scoreLabel.cget("text") in [self.clashMessage, self.invalidMessage]: #all fixed, so put the old text back too
+            self.scoreLabel.configure(text=self.labelBeforeClash[0], text_color=self.labelBeforeClash[1])
+
 
 
     # ---------------- checks used before solving ----------------
@@ -443,27 +547,53 @@ class SudokuSolverClass(SudokuSolver):
                         return False
         return True
 
-    def puzzleIsOnScreen(self): #True if one of the 50 puzzles is on the board (Clear takes the clues away)
-        if self.currentIndex is None: #never loaded a puzzle
-            return False
+    def puzzleIsOnScreen(self): #True if a puzzle (one of the 50, or ur own one) is on the board (Clear takes the clues away)
         for row in range(9):
             for col in range(9):
                 if self.kinds[row][col] == "clue": #found a clue, so the puzzle is still there
                     return True
         return False
 
+    def originalPuzzle(self): #the puzzle on the board the way it started (just the clues)
+        if self.ownPuzzle is not None: #ur own one (Make Your Own)
+            return self.ownPuzzle
+        return PROBLEMS[self.currentIndex - 1] #one of the 50
+
     # ---------------- see solution ----------------
 
     def onSeeSolutionClicked(self): #See Solution = fills in the WHOLE answer using Backtrack
         board = self.readBoard()
-        if self.puzzleIsOnScreen(): #a puzzle is loaded: solve the ORIGINAL puzzle (always works n its fast)
-            target = PROBLEMS[self.currentIndex - 1]
-        else: #ur own board: check it first, a board with clashes can NEVER be solved (this used to freeze everything)
-            if self.BoardIsValid(board) == False:
-                self.setStatus("Fix the clashing numbers first.", "", 3)
-                return
-            target = board
-        self.startSolving(target, self.showSolution) #solves in the background, then calls showSolution
+        if self.puzzleIsOnScreen(): #a puzzle is loaded: solve the ORIGINAL puzzle (ur numbers r js answers, so they cant make it invalid)
+            self.startSolving(self.originalPuzzle(), self.showSolution) #solves in the background, then calls showSolution
+            return
+
+        #clean slate = the numbers on the board r ur OWN puzzle (Make Your Own), so check its clues first
+        if self.BoardIsValid(board) == False: #clues that clash = invalid puzzle, it can NEVER be solved (this used to freeze everything)
+            self.showClashes(self.FindClashes(board), self.invalidMessage) #marks the clashing ones light red
+            return
+        self.startSolving(board, self.showOwnSolution) #solves ur puzzle in the background, then calls showOwnSolution
+
+    def showOwnSolution(self, solution): #See Solution on ur OWN puzzle, gets called once the background solver is done
+        if solution is None: #ur clues dont clash but theres still no answer
+            self.setStatus("This board has no solution.", "", 3)
+            return
+        self.ownPuzzle = self.readBoard() #the numbers u typed r ur puzzle's clues now
+        self.GenerateBoard(None) #turns them into clues (grey, bold n locked) like the 50 puzzles, so Reset brings them back
+        self.showSolution(solution) #fills in the rest in green n says how long it took
+
+    # ---------------- make your own puzzle ----------------
+
+    def onMakeOwnClicked(self): #Make Your Own: only works on a clean slate (no puzzle on the board)
+        if self.puzzleIsOnScreen(): #theres already a puzzle (one of the 50 or ur own), u cant make ur own on top of it
+            return
+        self.setStatus("Type a puzzle, then press See Solution.", "", 1)
+
+    def updateMakeOwnButton(self): #Make Your Own is greyed out while a puzzle is on the board (only works on a clean slate)
+        newState = "normal"
+        if self.puzzleIsOnScreen():
+            newState = "disabled"
+        if self.makeOwnButton.cget("state") != newState: #only change it when it needs to (no flickering every time u type)
+            self.makeOwnButton.configure(state=newState)
 
     def showSolution(self, solution): #gets called with the solved board once the background solver is done
         if solution is None: #Backtrack tried everything, theres no answer
@@ -484,7 +614,61 @@ class SudokuSolverClass(SudokuSolver):
                 self.styleSquare(row, col)
 
         self.recordChange() #so Undo can take the solution away again
-        self.setStatus("Here's the solution.", "", 2)
+        #says how long Backtrack took
+        milliseconds = self.solveTime * 1000 #1 second = 1000 milliseconds (ms), easier to read when its quick
+        self.setStatus(f"Solved by backtracking in {milliseconds:.1f} ms.", "", 2)
+
+    # ---------------- number picker (the 1-9 row under the board) ----------------
+
+    def onSquarePicked(self, row, col): #runs when u click on (or tab into) a square
+        oldSquare = self.pickedSquare
+        self.pickedSquare = (row, col)
+        if oldSquare is not None: #take the light blue off the old square
+            self.styleSquare(oldSquare[0], oldSquare[1])
+        self.styleSquare(row, col) #n put it on the new one
+        self.updatePicker()
+
+    def updatePicker(self): #crosses out the numbers that cant go in the picked square
+        if self.pickedSquare is None: #havent clicked a square yet
+            self.showPickerMessage("Click a square to see which numbers fit.")
+            return
+        row = self.pickedSquare[0]
+        col = self.pickedSquare[1]
+        if self.kinds[row][col] == "clue": #clues are locked, so theres nothing to pick
+            self.showPickerMessage("Clues can't be changed, so pick another square.")
+            return
+
+        board = self.readBoard()
+        options = self.Candidates(board, row, col) #the numbers that arent in the same row, column or 3x3 box
+        for num in range(1, 10):
+            button = getattr(self, f"numberPickerButton{num}")
+            if num not in options: #already in the row, column or box: cross it out n make it unclickable
+                button.configure(state="disabled", font=self.crossedFont)
+            elif num == board[row][col]: #the number thats already in the square: black, so u can see whats in there
+                button.configure(state="normal", font=self.pickerFont, fg_color="#111111", hover_color="#333333", text_color="#ffffff")
+            else: #it fits: normal white button u can click
+                button.configure(state="normal", font=self.pickerFont, fg_color="#ffffff", hover_color="#ececec", text_color="#111111")
+        self.numberPickerLabel.place_forget() #hide the message...
+        self.numberPicker.place(x=35, y=574) #...n show the 1-9 row (same spot as in SudokuSolverUI.py)
+
+    def showPickerMessage(self, message): #hides the 1-9 row n shows a little message in its place
+        self.numberPicker.place_forget()
+        self.numberPickerLabel.configure(text=message)
+        self.numberPickerLabel.place(x=35, y=574)
+
+    def onNumberPicked(self, num): #runs when u click a number in the 1-9 row (crossed out ones cant be clicked)
+        if self.pickedSquare is None: #no square picked yet
+            return
+        row = self.pickedSquare[0]
+        col = self.pickedSquare[1]
+        if self.kinds[row][col] == "clue": #clues are locked
+            return
+        square = getattr(self, f"boardCellR{row}C{col}")
+        square.delete(0, "end")
+        square.insert(0, str(num))
+        self.kinds[row][col] = "user" #u picked it, so its urs (blue)
+        self.styleSquare(row, col)
+        self.recordChange() #so Undo works (this updates the picker too)
 
     # ---------------- solving in the background (so the window never freezes) ----------------
 
@@ -512,9 +696,12 @@ class SudokuSolverClass(SudokuSolver):
         self.after(50, self.checkSolving) #check back in 50 milliseconds
 
     def solveInBackground(self): #runs on the OTHER thread, so it only uses lists, NEVER the widgets (tkinter doesnt like that)
+        startTime = time.time() #to time the solver (See Solution shows it)
         emptySquares = self.CurrentSquare(self.solveCopy) #the list of empty squares, made ONCE
-        if self.Backtrack(self.solveCopy, emptySquares, 0) == True: #start at the first empty square (i = 0)
-            self.solveAnswer = self.solveCopy #solved! (if not, solveAnswer stays None)
+        if self.EverySquareHasCandidates(self.solveCopy, emptySquares) == True: #quick check first: a square with NOTHING left = no solution, no need to backtrack
+            if self.Backtrack(self.solveCopy, emptySquares, 0) == True: #start at the first empty square (i = 0)
+                self.solveAnswer = self.solveCopy #solved! (if not, solveAnswer stays None)
+        self.solveTime = time.time() - startTime #how many seconds the solver took
 
     def checkSolving(self): #runs every 50 ms on the main thread until the background solver is done
         timeTaken = time.time() - self.solveStartTime
